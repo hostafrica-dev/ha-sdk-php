@@ -85,7 +85,7 @@ createSnapshotJob($create_snapshot_job_request_content): \HostAfrica\SDK\Model\C
 
 
 
-[Under development] Creates a new snapshot job for a VPS service. Use period='hourly' with run_every, or period='daily' with days and start_time.
+Creates a new snapshot job for a VPS service. Use period='hourly' with run_every, or period='daily' with days and start_time.
 
 ### Example
 
@@ -205,7 +205,7 @@ deleteSnapshotJob($delete_snapshot_job_request_content): \HostAfrica\SDK\Model\D
 
 
 
-[Under development]Deletes a snapshot job from a VPS service
+Deletes a snapshot job from a VPS service
 
 ### Example
 
@@ -265,7 +265,7 @@ listSnapshotJobs($list_snapshot_jobs_request_content): \HostAfrica\SDK\Model\Lis
 
 
 
-[Under development]Retrieves the list of snapshot jobs for a VPS service
+Retrieves the list of snapshot jobs for a VPS service
 
 ### Example
 
@@ -505,7 +505,7 @@ updateSnapshotJob($update_snapshot_job_request_content): \HostAfrica\SDK\Model\U
 
 
 
-[Under development] Updates an existing snapshot job. Only provide fields you want to change.
+Updates an existing snapshot job. Only provide fields you want to change.
 
 ### Example
 

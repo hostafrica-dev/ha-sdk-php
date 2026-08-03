@@ -72,6 +72,18 @@ class DNSApiTest extends TestCase
     }
 
     /**
+     * Test case for addDnsRecord
+     *
+     * .
+     *
+     */
+    public function testAddDnsRecord()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test case for createRdnsRecord
      *
      * .
@@ -84,12 +96,72 @@ class DNSApiTest extends TestCase
     }
 
     /**
+     * Test case for deleteDnsRecord
+     *
+     * .
+     *
+     */
+    public function testDeleteDnsRecord()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test case for deleteRdnsRecord
      *
      * .
      *
      */
     public function testDeleteRdnsRecord()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for editDnsRecord
+     *
+     * .
+     *
+     */
+    public function testEditDnsRecord()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for getDnsZoneDetails
+     *
+     * .
+     *
+     */
+    public function testGetDnsZoneDetails()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for listDnsCreateCandidates
+     *
+     * .
+     *
+     */
+    public function testListDnsCreateCandidates()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for listDnsZones
+     *
+     * .
+     *
+     */
+    public function testListDnsZones()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

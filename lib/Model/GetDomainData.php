@@ -59,7 +59,7 @@ class GetDomainData implements ModelInterface, ArrayAccess, \JsonSerializable
       */
     protected static $openAPITypes = [
         'message' => 'string',
-        'domain' => '\HostAfrica\SDK\Model\DomainInfo'
+        'domain' => '\HostAfrica\SDK\Model\DomainDetail'
     ];
 
     /**
@@ -333,7 +333,7 @@ class GetDomainData implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets domain
      *
-     * @return \HostAfrica\SDK\Model\DomainInfo
+     * @return \HostAfrica\SDK\Model\DomainDetail
      */
     public function getDomain()
     {
@@ -343,7 +343,7 @@ class GetDomainData implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets domain
      *
-     * @param \HostAfrica\SDK\Model\DomainInfo $domain domain
+     * @param \HostAfrica\SDK\Model\DomainDetail $domain domain
      *
      * @return self
      */

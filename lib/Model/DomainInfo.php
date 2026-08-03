@@ -72,7 +72,8 @@ class DomainInfo implements ModelInterface, ArrayAccess, \JsonSerializable
         'nextduedate' => 'string',
         'has_hosting' => '\HostAfrica\SDK\Model\DomainHostingLink',
         'has_dns_manager_zone' => 'bool',
-        'evaluation' => 'mixed'
+        'evaluation' => 'mixed',
+        'no_epp' => 'bool'
     ];
 
     /**
@@ -97,7 +98,8 @@ class DomainInfo implements ModelInterface, ArrayAccess, \JsonSerializable
         'nextduedate' => null,
         'has_hosting' => null,
         'has_dns_manager_zone' => null,
-        'evaluation' => null
+        'evaluation' => null,
+        'no_epp' => null
     ];
 
     /**
@@ -120,7 +122,8 @@ class DomainInfo implements ModelInterface, ArrayAccess, \JsonSerializable
         'nextduedate' => false,
         'has_hosting' => false,
         'has_dns_manager_zone' => false,
-        'evaluation' => true
+        'evaluation' => true,
+        'no_epp' => false
     ];
 
     /**
@@ -223,7 +226,8 @@ class DomainInfo implements ModelInterface, ArrayAccess, \JsonSerializable
         'nextduedate' => 'nextduedate',
         'has_hosting' => 'has_hosting',
         'has_dns_manager_zone' => 'has_dns_manager_zone',
-        'evaluation' => 'evaluation'
+        'evaluation' => 'evaluation',
+        'no_epp' => 'no_epp'
     ];
 
     /**
@@ -246,7 +250,8 @@ class DomainInfo implements ModelInterface, ArrayAccess, \JsonSerializable
         'nextduedate' => 'setNextduedate',
         'has_hosting' => 'setHasHosting',
         'has_dns_manager_zone' => 'setHasDnsManagerZone',
-        'evaluation' => 'setEvaluation'
+        'evaluation' => 'setEvaluation',
+        'no_epp' => 'setNoEpp'
     ];
 
     /**
@@ -269,7 +274,8 @@ class DomainInfo implements ModelInterface, ArrayAccess, \JsonSerializable
         'nextduedate' => 'getNextduedate',
         'has_hosting' => 'getHasHosting',
         'has_dns_manager_zone' => 'getHasDnsManagerZone',
-        'evaluation' => 'getEvaluation'
+        'evaluation' => 'getEvaluation',
+        'no_epp' => 'getNoEpp'
     ];
 
     /**
@@ -344,6 +350,7 @@ class DomainInfo implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('has_hosting', $data ?? [], null);
         $this->setIfExists('has_dns_manager_zone', $data ?? [], null);
         $this->setIfExists('evaluation', $data ?? [], null);
+        $this->setIfExists('no_epp', $data ?? [], null);
     }
 
     /**
@@ -858,6 +865,33 @@ class DomainInfo implements ModelInterface, ArrayAccess, \JsonSerializable
             }
         }
         $this->container['evaluation'] = $evaluation;
+
+        return $this;
+    }
+
+    /**
+     * Gets no_epp
+     *
+     * @return bool|null
+     */
+    public function getNoEpp()
+    {
+        return $this->container['no_epp'];
+    }
+
+    /**
+     * Sets no_epp
+     *
+     * @param bool|null $no_epp True when EPP/auth code retrieval is disabled for this domain
+     *
+     * @return self
+     */
+    public function setNoEpp($no_epp)
+    {
+        if (is_null($no_epp)) {
+            throw new \InvalidArgumentException('non-nullable no_epp cannot be null');
+        }
+        $this->container['no_epp'] = $no_epp;
 
         return $this;
     }

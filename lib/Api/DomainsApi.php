@@ -83,6 +83,9 @@ class DomainsApi
         'getDomainContacts' => [
             'application/json',
         ],
+        'listDnssecRecords' => [
+            'application/json',
+        ],
         'listDomains' => [
             'application/json',
         ],
@@ -93,6 +96,12 @@ class DomainsApi
             'application/json',
         ],
         'suggestDomains' => [
+            'application/json',
+        ],
+        'updateDomainContacts' => [
+            'application/json',
+        ],
+        'updateDomainNameservers' => [
             'application/json',
         ],
         'updateDomainSettings' => [
@@ -1200,6 +1209,381 @@ class DomainsApi
                 $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($get_domain_contacts_request_content));
             } else {
                 $httpBody = $get_domain_contacts_request_content;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'POST',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation listDnssecRecords
+     *
+     * @param  \HostAfrica\SDK\Model\ListDnssecRecordsRequestContent $list_dnssec_records_request_content list_dnssec_records_request_content (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listDnssecRecords'] to see the possible values for this operation
+     *
+     * @throws \HostAfrica\SDK\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \HostAfrica\SDK\Model\ListDnssecRecordsResponseContent|\HostAfrica\SDK\Model\BadRequestErrorResponseContent|\HostAfrica\SDK\Model\UnauthorizedErrorResponseContent|\HostAfrica\SDK\Model\ForbiddenErrorResponseContent|\HostAfrica\SDK\Model\ResourceNotFoundErrorResponseContent|\HostAfrica\SDK\Model\ValidationErrorResponseContent|\HostAfrica\SDK\Model\TooManyRequestsErrorResponseContent|\HostAfrica\SDK\Model\InternalServiceErrorResponseContent|\HostAfrica\SDK\Model\ServiceUnavailableErrorResponseContent
+     */
+    public function listDnssecRecords($list_dnssec_records_request_content, string $contentType = self::contentTypes['listDnssecRecords'][0])
+    {
+        list($response) = $this->listDnssecRecordsWithHttpInfo($list_dnssec_records_request_content, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation listDnssecRecordsWithHttpInfo
+     *
+     * @param  \HostAfrica\SDK\Model\ListDnssecRecordsRequestContent $list_dnssec_records_request_content (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listDnssecRecords'] to see the possible values for this operation
+     *
+     * @throws \HostAfrica\SDK\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \HostAfrica\SDK\Model\ListDnssecRecordsResponseContent|\HostAfrica\SDK\Model\BadRequestErrorResponseContent|\HostAfrica\SDK\Model\UnauthorizedErrorResponseContent|\HostAfrica\SDK\Model\ForbiddenErrorResponseContent|\HostAfrica\SDK\Model\ResourceNotFoundErrorResponseContent|\HostAfrica\SDK\Model\ValidationErrorResponseContent|\HostAfrica\SDK\Model\TooManyRequestsErrorResponseContent|\HostAfrica\SDK\Model\InternalServiceErrorResponseContent|\HostAfrica\SDK\Model\ServiceUnavailableErrorResponseContent, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function listDnssecRecordsWithHttpInfo($list_dnssec_records_request_content, string $contentType = self::contentTypes['listDnssecRecords'][0])
+    {
+        $request = $this->listDnssecRecordsRequest($list_dnssec_records_request_content, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\HostAfrica\SDK\Model\ListDnssecRecordsResponseContent',
+                        $request,
+                        $response,
+                    );
+                case 400:
+                    return $this->handleResponseWithDataType(
+                        '\HostAfrica\SDK\Model\BadRequestErrorResponseContent',
+                        $request,
+                        $response,
+                    );
+                case 401:
+                    return $this->handleResponseWithDataType(
+                        '\HostAfrica\SDK\Model\UnauthorizedErrorResponseContent',
+                        $request,
+                        $response,
+                    );
+                case 403:
+                    return $this->handleResponseWithDataType(
+                        '\HostAfrica\SDK\Model\ForbiddenErrorResponseContent',
+                        $request,
+                        $response,
+                    );
+                case 404:
+                    return $this->handleResponseWithDataType(
+                        '\HostAfrica\SDK\Model\ResourceNotFoundErrorResponseContent',
+                        $request,
+                        $response,
+                    );
+                case 422:
+                    return $this->handleResponseWithDataType(
+                        '\HostAfrica\SDK\Model\ValidationErrorResponseContent',
+                        $request,
+                        $response,
+                    );
+                case 429:
+                    return $this->handleResponseWithDataType(
+                        '\HostAfrica\SDK\Model\TooManyRequestsErrorResponseContent',
+                        $request,
+                        $response,
+                    );
+                case 500:
+                    return $this->handleResponseWithDataType(
+                        '\HostAfrica\SDK\Model\InternalServiceErrorResponseContent',
+                        $request,
+                        $response,
+                    );
+                case 503:
+                    return $this->handleResponseWithDataType(
+                        '\HostAfrica\SDK\Model\ServiceUnavailableErrorResponseContent',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\HostAfrica\SDK\Model\ListDnssecRecordsResponseContent',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\HostAfrica\SDK\Model\ListDnssecRecordsResponseContent',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\HostAfrica\SDK\Model\BadRequestErrorResponseContent',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\HostAfrica\SDK\Model\UnauthorizedErrorResponseContent',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\HostAfrica\SDK\Model\ForbiddenErrorResponseContent',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\HostAfrica\SDK\Model\ResourceNotFoundErrorResponseContent',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 422:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\HostAfrica\SDK\Model\ValidationErrorResponseContent',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 429:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\HostAfrica\SDK\Model\TooManyRequestsErrorResponseContent',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 500:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\HostAfrica\SDK\Model\InternalServiceErrorResponseContent',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 503:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\HostAfrica\SDK\Model\ServiceUnavailableErrorResponseContent',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation listDnssecRecordsAsync
+     *
+     * @param  \HostAfrica\SDK\Model\ListDnssecRecordsRequestContent $list_dnssec_records_request_content (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listDnssecRecords'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function listDnssecRecordsAsync($list_dnssec_records_request_content, string $contentType = self::contentTypes['listDnssecRecords'][0])
+    {
+        return $this->listDnssecRecordsAsyncWithHttpInfo($list_dnssec_records_request_content, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation listDnssecRecordsAsyncWithHttpInfo
+     *
+     * @param  \HostAfrica\SDK\Model\ListDnssecRecordsRequestContent $list_dnssec_records_request_content (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listDnssecRecords'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function listDnssecRecordsAsyncWithHttpInfo($list_dnssec_records_request_content, string $contentType = self::contentTypes['listDnssecRecords'][0])
+    {
+        $returnType = '\HostAfrica\SDK\Model\ListDnssecRecordsResponseContent';
+        $request = $this->listDnssecRecordsRequest($list_dnssec_records_request_content, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'listDnssecRecords'
+     *
+     * @param  \HostAfrica\SDK\Model\ListDnssecRecordsRequestContent $list_dnssec_records_request_content (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listDnssecRecords'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function listDnssecRecordsRequest($list_dnssec_records_request_content, string $contentType = self::contentTypes['listDnssecRecords'][0])
+    {
+
+        // verify the required parameter 'list_dnssec_records_request_content' is set
+        if ($list_dnssec_records_request_content === null || (is_array($list_dnssec_records_request_content) && count($list_dnssec_records_request_content) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $list_dnssec_records_request_content when calling listDnssecRecords'
+            );
+        }
+
+
+        $resourcePath = '/domain/list-dnssec-records';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (isset($list_dnssec_records_request_content)) {
+            if (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the body
+                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($list_dnssec_records_request_content));
+            } else {
+                $httpBody = $list_dnssec_records_request_content;
             }
         } elseif (count($formParams) > 0) {
             if ($multipart) {
@@ -2620,6 +3004,756 @@ class DomainsApi
                 $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($suggest_domains_request_content));
             } else {
                 $httpBody = $suggest_domains_request_content;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'POST',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation updateDomainContacts
+     *
+     * @param  \HostAfrica\SDK\Model\UpdateDomainContactsRequestContent $update_domain_contacts_request_content update_domain_contacts_request_content (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateDomainContacts'] to see the possible values for this operation
+     *
+     * @throws \HostAfrica\SDK\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \HostAfrica\SDK\Model\UpdateDomainContactsResponseContent|\HostAfrica\SDK\Model\BadRequestErrorResponseContent|\HostAfrica\SDK\Model\UnauthorizedErrorResponseContent|\HostAfrica\SDK\Model\ForbiddenErrorResponseContent|\HostAfrica\SDK\Model\ResourceNotFoundErrorResponseContent|\HostAfrica\SDK\Model\ValidationErrorResponseContent|\HostAfrica\SDK\Model\TooManyRequestsErrorResponseContent|\HostAfrica\SDK\Model\InternalServiceErrorResponseContent|\HostAfrica\SDK\Model\ServiceUnavailableErrorResponseContent
+     */
+    public function updateDomainContacts($update_domain_contacts_request_content, string $contentType = self::contentTypes['updateDomainContacts'][0])
+    {
+        list($response) = $this->updateDomainContactsWithHttpInfo($update_domain_contacts_request_content, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation updateDomainContactsWithHttpInfo
+     *
+     * @param  \HostAfrica\SDK\Model\UpdateDomainContactsRequestContent $update_domain_contacts_request_content (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateDomainContacts'] to see the possible values for this operation
+     *
+     * @throws \HostAfrica\SDK\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \HostAfrica\SDK\Model\UpdateDomainContactsResponseContent|\HostAfrica\SDK\Model\BadRequestErrorResponseContent|\HostAfrica\SDK\Model\UnauthorizedErrorResponseContent|\HostAfrica\SDK\Model\ForbiddenErrorResponseContent|\HostAfrica\SDK\Model\ResourceNotFoundErrorResponseContent|\HostAfrica\SDK\Model\ValidationErrorResponseContent|\HostAfrica\SDK\Model\TooManyRequestsErrorResponseContent|\HostAfrica\SDK\Model\InternalServiceErrorResponseContent|\HostAfrica\SDK\Model\ServiceUnavailableErrorResponseContent, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function updateDomainContactsWithHttpInfo($update_domain_contacts_request_content, string $contentType = self::contentTypes['updateDomainContacts'][0])
+    {
+        $request = $this->updateDomainContactsRequest($update_domain_contacts_request_content, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\HostAfrica\SDK\Model\UpdateDomainContactsResponseContent',
+                        $request,
+                        $response,
+                    );
+                case 400:
+                    return $this->handleResponseWithDataType(
+                        '\HostAfrica\SDK\Model\BadRequestErrorResponseContent',
+                        $request,
+                        $response,
+                    );
+                case 401:
+                    return $this->handleResponseWithDataType(
+                        '\HostAfrica\SDK\Model\UnauthorizedErrorResponseContent',
+                        $request,
+                        $response,
+                    );
+                case 403:
+                    return $this->handleResponseWithDataType(
+                        '\HostAfrica\SDK\Model\ForbiddenErrorResponseContent',
+                        $request,
+                        $response,
+                    );
+                case 404:
+                    return $this->handleResponseWithDataType(
+                        '\HostAfrica\SDK\Model\ResourceNotFoundErrorResponseContent',
+                        $request,
+                        $response,
+                    );
+                case 422:
+                    return $this->handleResponseWithDataType(
+                        '\HostAfrica\SDK\Model\ValidationErrorResponseContent',
+                        $request,
+                        $response,
+                    );
+                case 429:
+                    return $this->handleResponseWithDataType(
+                        '\HostAfrica\SDK\Model\TooManyRequestsErrorResponseContent',
+                        $request,
+                        $response,
+                    );
+                case 500:
+                    return $this->handleResponseWithDataType(
+                        '\HostAfrica\SDK\Model\InternalServiceErrorResponseContent',
+                        $request,
+                        $response,
+                    );
+                case 503:
+                    return $this->handleResponseWithDataType(
+                        '\HostAfrica\SDK\Model\ServiceUnavailableErrorResponseContent',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\HostAfrica\SDK\Model\UpdateDomainContactsResponseContent',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\HostAfrica\SDK\Model\UpdateDomainContactsResponseContent',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\HostAfrica\SDK\Model\BadRequestErrorResponseContent',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\HostAfrica\SDK\Model\UnauthorizedErrorResponseContent',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\HostAfrica\SDK\Model\ForbiddenErrorResponseContent',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\HostAfrica\SDK\Model\ResourceNotFoundErrorResponseContent',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 422:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\HostAfrica\SDK\Model\ValidationErrorResponseContent',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 429:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\HostAfrica\SDK\Model\TooManyRequestsErrorResponseContent',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 500:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\HostAfrica\SDK\Model\InternalServiceErrorResponseContent',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 503:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\HostAfrica\SDK\Model\ServiceUnavailableErrorResponseContent',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation updateDomainContactsAsync
+     *
+     * @param  \HostAfrica\SDK\Model\UpdateDomainContactsRequestContent $update_domain_contacts_request_content (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateDomainContacts'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function updateDomainContactsAsync($update_domain_contacts_request_content, string $contentType = self::contentTypes['updateDomainContacts'][0])
+    {
+        return $this->updateDomainContactsAsyncWithHttpInfo($update_domain_contacts_request_content, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation updateDomainContactsAsyncWithHttpInfo
+     *
+     * @param  \HostAfrica\SDK\Model\UpdateDomainContactsRequestContent $update_domain_contacts_request_content (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateDomainContacts'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function updateDomainContactsAsyncWithHttpInfo($update_domain_contacts_request_content, string $contentType = self::contentTypes['updateDomainContacts'][0])
+    {
+        $returnType = '\HostAfrica\SDK\Model\UpdateDomainContactsResponseContent';
+        $request = $this->updateDomainContactsRequest($update_domain_contacts_request_content, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'updateDomainContacts'
+     *
+     * @param  \HostAfrica\SDK\Model\UpdateDomainContactsRequestContent $update_domain_contacts_request_content (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateDomainContacts'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function updateDomainContactsRequest($update_domain_contacts_request_content, string $contentType = self::contentTypes['updateDomainContacts'][0])
+    {
+
+        // verify the required parameter 'update_domain_contacts_request_content' is set
+        if ($update_domain_contacts_request_content === null || (is_array($update_domain_contacts_request_content) && count($update_domain_contacts_request_content) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $update_domain_contacts_request_content when calling updateDomainContacts'
+            );
+        }
+
+
+        $resourcePath = '/domain/update-domain-contacts';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (isset($update_domain_contacts_request_content)) {
+            if (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the body
+                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($update_domain_contacts_request_content));
+            } else {
+                $httpBody = $update_domain_contacts_request_content;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'POST',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation updateDomainNameservers
+     *
+     * @param  \HostAfrica\SDK\Model\UpdateDomainNameserversRequestContent $update_domain_nameservers_request_content update_domain_nameservers_request_content (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateDomainNameservers'] to see the possible values for this operation
+     *
+     * @throws \HostAfrica\SDK\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \HostAfrica\SDK\Model\UpdateDomainNameserversResponseContent|\HostAfrica\SDK\Model\BadRequestErrorResponseContent|\HostAfrica\SDK\Model\UnauthorizedErrorResponseContent|\HostAfrica\SDK\Model\ForbiddenErrorResponseContent|\HostAfrica\SDK\Model\ResourceNotFoundErrorResponseContent|\HostAfrica\SDK\Model\ValidationErrorResponseContent|\HostAfrica\SDK\Model\TooManyRequestsErrorResponseContent|\HostAfrica\SDK\Model\InternalServiceErrorResponseContent|\HostAfrica\SDK\Model\ServiceUnavailableErrorResponseContent
+     */
+    public function updateDomainNameservers($update_domain_nameservers_request_content, string $contentType = self::contentTypes['updateDomainNameservers'][0])
+    {
+        list($response) = $this->updateDomainNameserversWithHttpInfo($update_domain_nameservers_request_content, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation updateDomainNameserversWithHttpInfo
+     *
+     * @param  \HostAfrica\SDK\Model\UpdateDomainNameserversRequestContent $update_domain_nameservers_request_content (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateDomainNameservers'] to see the possible values for this operation
+     *
+     * @throws \HostAfrica\SDK\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \HostAfrica\SDK\Model\UpdateDomainNameserversResponseContent|\HostAfrica\SDK\Model\BadRequestErrorResponseContent|\HostAfrica\SDK\Model\UnauthorizedErrorResponseContent|\HostAfrica\SDK\Model\ForbiddenErrorResponseContent|\HostAfrica\SDK\Model\ResourceNotFoundErrorResponseContent|\HostAfrica\SDK\Model\ValidationErrorResponseContent|\HostAfrica\SDK\Model\TooManyRequestsErrorResponseContent|\HostAfrica\SDK\Model\InternalServiceErrorResponseContent|\HostAfrica\SDK\Model\ServiceUnavailableErrorResponseContent, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function updateDomainNameserversWithHttpInfo($update_domain_nameservers_request_content, string $contentType = self::contentTypes['updateDomainNameservers'][0])
+    {
+        $request = $this->updateDomainNameserversRequest($update_domain_nameservers_request_content, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\HostAfrica\SDK\Model\UpdateDomainNameserversResponseContent',
+                        $request,
+                        $response,
+                    );
+                case 400:
+                    return $this->handleResponseWithDataType(
+                        '\HostAfrica\SDK\Model\BadRequestErrorResponseContent',
+                        $request,
+                        $response,
+                    );
+                case 401:
+                    return $this->handleResponseWithDataType(
+                        '\HostAfrica\SDK\Model\UnauthorizedErrorResponseContent',
+                        $request,
+                        $response,
+                    );
+                case 403:
+                    return $this->handleResponseWithDataType(
+                        '\HostAfrica\SDK\Model\ForbiddenErrorResponseContent',
+                        $request,
+                        $response,
+                    );
+                case 404:
+                    return $this->handleResponseWithDataType(
+                        '\HostAfrica\SDK\Model\ResourceNotFoundErrorResponseContent',
+                        $request,
+                        $response,
+                    );
+                case 422:
+                    return $this->handleResponseWithDataType(
+                        '\HostAfrica\SDK\Model\ValidationErrorResponseContent',
+                        $request,
+                        $response,
+                    );
+                case 429:
+                    return $this->handleResponseWithDataType(
+                        '\HostAfrica\SDK\Model\TooManyRequestsErrorResponseContent',
+                        $request,
+                        $response,
+                    );
+                case 500:
+                    return $this->handleResponseWithDataType(
+                        '\HostAfrica\SDK\Model\InternalServiceErrorResponseContent',
+                        $request,
+                        $response,
+                    );
+                case 503:
+                    return $this->handleResponseWithDataType(
+                        '\HostAfrica\SDK\Model\ServiceUnavailableErrorResponseContent',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\HostAfrica\SDK\Model\UpdateDomainNameserversResponseContent',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\HostAfrica\SDK\Model\UpdateDomainNameserversResponseContent',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\HostAfrica\SDK\Model\BadRequestErrorResponseContent',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\HostAfrica\SDK\Model\UnauthorizedErrorResponseContent',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\HostAfrica\SDK\Model\ForbiddenErrorResponseContent',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\HostAfrica\SDK\Model\ResourceNotFoundErrorResponseContent',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 422:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\HostAfrica\SDK\Model\ValidationErrorResponseContent',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 429:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\HostAfrica\SDK\Model\TooManyRequestsErrorResponseContent',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 500:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\HostAfrica\SDK\Model\InternalServiceErrorResponseContent',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 503:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\HostAfrica\SDK\Model\ServiceUnavailableErrorResponseContent',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation updateDomainNameserversAsync
+     *
+     * @param  \HostAfrica\SDK\Model\UpdateDomainNameserversRequestContent $update_domain_nameservers_request_content (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateDomainNameservers'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function updateDomainNameserversAsync($update_domain_nameservers_request_content, string $contentType = self::contentTypes['updateDomainNameservers'][0])
+    {
+        return $this->updateDomainNameserversAsyncWithHttpInfo($update_domain_nameservers_request_content, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation updateDomainNameserversAsyncWithHttpInfo
+     *
+     * @param  \HostAfrica\SDK\Model\UpdateDomainNameserversRequestContent $update_domain_nameservers_request_content (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateDomainNameservers'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function updateDomainNameserversAsyncWithHttpInfo($update_domain_nameservers_request_content, string $contentType = self::contentTypes['updateDomainNameservers'][0])
+    {
+        $returnType = '\HostAfrica\SDK\Model\UpdateDomainNameserversResponseContent';
+        $request = $this->updateDomainNameserversRequest($update_domain_nameservers_request_content, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'updateDomainNameservers'
+     *
+     * @param  \HostAfrica\SDK\Model\UpdateDomainNameserversRequestContent $update_domain_nameservers_request_content (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateDomainNameservers'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function updateDomainNameserversRequest($update_domain_nameservers_request_content, string $contentType = self::contentTypes['updateDomainNameservers'][0])
+    {
+
+        // verify the required parameter 'update_domain_nameservers_request_content' is set
+        if ($update_domain_nameservers_request_content === null || (is_array($update_domain_nameservers_request_content) && count($update_domain_nameservers_request_content) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $update_domain_nameservers_request_content when calling updateDomainNameservers'
+            );
+        }
+
+
+        $resourcePath = '/domain/update-nameservers';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (isset($update_domain_nameservers_request_content)) {
+            if (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the body
+                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($update_domain_nameservers_request_content));
+            } else {
+                $httpBody = $update_domain_nameservers_request_content;
             }
         } elseif (count($formParams) > 0) {
             if ($multipart) {

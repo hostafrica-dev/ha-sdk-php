@@ -213,4 +213,13 @@ class DomainInfoTest extends TestCase
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
+
+    /**
+     * Test attribute "no_epp"
+     */
+    public function testPropertyNoEpp()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
 }

@@ -108,6 +108,18 @@ class DomainsApiTest extends TestCase
     }
 
     /**
+     * Test case for listDnssecRecords
+     *
+     * .
+     *
+     */
+    public function testListDnssecRecords()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test case for listDomains
      *
      * .
@@ -150,6 +162,30 @@ class DomainsApiTest extends TestCase
      *
      */
     public function testSuggestDomains()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for updateDomainContacts
+     *
+     * .
+     *
+     */
+    public function testUpdateDomainContacts()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for updateDomainNameservers
+     *
+     * .
+     *
+     */
+    public function testUpdateDomainNameservers()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

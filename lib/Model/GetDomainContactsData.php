@@ -61,7 +61,7 @@ class GetDomainContactsData implements ModelInterface, ArrayAccess, \JsonSeriali
         'message' => 'string',
         'domain_id' => 'string',
         'domain' => 'string',
-        'contacts' => 'mixed'
+        'contacts' => '\HostAfrica\SDK\Model\DomainContacts'
     ];
 
     /**
@@ -87,7 +87,7 @@ class GetDomainContactsData implements ModelInterface, ArrayAccess, \JsonSeriali
         'message' => false,
         'domain_id' => false,
         'domain' => false,
-        'contacts' => true
+        'contacts' => false
     ];
 
     /**
@@ -305,7 +305,7 @@ class GetDomainContactsData implements ModelInterface, ArrayAccess, \JsonSeriali
         if ($this->container['domain'] === null) {
             $invalidProperties[] = "'domain' can't be null";
         }
-        if ($this->container['contacts'] === null && !$this->isNullableSetToNull('contacts')) {
+        if ($this->container['contacts'] === null) {
             $invalidProperties[] = "'contacts' can't be null";
         }
         return $invalidProperties;
@@ -407,7 +407,7 @@ class GetDomainContactsData implements ModelInterface, ArrayAccess, \JsonSeriali
     /**
      * Gets contacts
      *
-     * @return mixed|null
+     * @return \HostAfrica\SDK\Model\DomainContacts
      */
     public function getContacts()
     {
@@ -417,21 +417,14 @@ class GetDomainContactsData implements ModelInterface, ArrayAccess, \JsonSeriali
     /**
      * Sets contacts
      *
-     * @param mixed|null $contacts Contact roles keyed by Registrant, Admin, Tech, and Billing, or an array of contact records. Inner field names and values vary by TLD/registrar.
+     * @param \HostAfrica\SDK\Model\DomainContacts $contacts contacts
      *
      * @return self
      */
     public function setContacts($contacts)
     {
         if (is_null($contacts)) {
-            array_push($this->openAPINullablesSetToNull, 'contacts');
-        } else {
-            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
-            $index = array_search('contacts', $nullablesSetToNull);
-            if ($index !== FALSE) {
-                unset($nullablesSetToNull[$index]);
-                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
-            }
+            throw new \InvalidArgumentException('non-nullable contacts cannot be null');
         }
         $this->container['contacts'] = $contacts;
 

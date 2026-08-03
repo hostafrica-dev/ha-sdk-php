@@ -282,12 +282,6 @@ class DomainHostingLink implements ModelInterface, ArrayAccess, \JsonSerializabl
     {
         $invalidProperties = [];
 
-        if ($this->container['hosting_id'] === null) {
-            $invalidProperties[] = "'hosting_id' can't be null";
-        }
-        if ($this->container['module'] === null) {
-            $invalidProperties[] = "'module' can't be null";
-        }
         return $invalidProperties;
     }
 
@@ -306,7 +300,7 @@ class DomainHostingLink implements ModelInterface, ArrayAccess, \JsonSerializabl
     /**
      * Gets hosting_id
      *
-     * @return int
+     * @return int|null
      */
     public function getHostingId()
     {
@@ -316,7 +310,7 @@ class DomainHostingLink implements ModelInterface, ArrayAccess, \JsonSerializabl
     /**
      * Sets hosting_id
      *
-     * @param int $hosting_id Linked hosting service id
+     * @param int|null $hosting_id Linked hosting service id; omitted when no hosting is linked
      *
      * @return self
      */
@@ -333,7 +327,7 @@ class DomainHostingLink implements ModelInterface, ArrayAccess, \JsonSerializabl
     /**
      * Gets module
      *
-     * @return string
+     * @return string|null
      */
     public function getModule()
     {
@@ -343,7 +337,7 @@ class DomainHostingLink implements ModelInterface, ArrayAccess, \JsonSerializabl
     /**
      * Sets module
      *
-     * @param string $module Hosting module name (e.g. cpanel)
+     * @param string|null $module Hosting module name (e.g. cpanel); omitted when no hosting is linked
      *
      * @return self
      */

@@ -82,7 +82,7 @@ createOrder($create_order_request_content): \HostAfrica\SDK\Model\CreateOrderRes
 
 
 
-Creates an order through checkout. Returns payment status; on failure also includes payment_error with code and message.
+Creates an order for a VPS service. Returns payment status; on failure also includes payment_error with code and message.
 
 ### Example
 
@@ -319,7 +319,7 @@ validatePricing($validate_pricing_request_content): \HostAfrica\SDK\Model\Valida
 
 
 
-Validates pricing for one or more products, returning per-product breakdown and order summary
+Validates pricing for one or more VPC service products, returning per-product breakdown and order summary
 
 ### Example
 

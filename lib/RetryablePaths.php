@@ -32,6 +32,10 @@ class RetryablePaths
         '/domain/list-domains-requiring-data' => true,
         '/domain/get-domain' => true,
         '/domain/get-domain-contacts' => true,
+        '/dns/list-zones' => true,
+        '/dns/list-create-candidates' => true,
+        '/dns/get-zone' => true,
+        '/domain/list-dnssec-records' => true,
     ];
 
     public static function isRetryable(string $path): bool

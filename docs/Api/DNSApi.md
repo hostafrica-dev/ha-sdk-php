@@ -6,10 +6,76 @@ All URIs are relative to https://api.hostafrica.com, except if the operation def
 
 | Method | HTTP request | Description |
 | ------------- | ------------- | ------------- |
+| [**addDnsRecord()**](DNSApi.md#addDnsRecord) | **POST** /dns/add-record |  |
 | [**createRdnsRecord()**](DNSApi.md#createRdnsRecord) | **POST** /dns/create-rdns-record |  |
+| [**deleteDnsRecord()**](DNSApi.md#deleteDnsRecord) | **POST** /dns/delete-record |  |
 | [**deleteRdnsRecord()**](DNSApi.md#deleteRdnsRecord) | **POST** /dns/delete-rdns-record |  |
+| [**editDnsRecord()**](DNSApi.md#editDnsRecord) | **POST** /dns/edit-record |  |
+| [**getDnsZoneDetails()**](DNSApi.md#getDnsZoneDetails) | **POST** /dns/get-zone |  |
+| [**listDnsCreateCandidates()**](DNSApi.md#listDnsCreateCandidates) | **POST** /dns/list-create-candidates |  |
+| [**listDnsZones()**](DNSApi.md#listDnsZones) | **POST** /dns/list-zones |  |
 | [**listRdnsRecords()**](DNSApi.md#listRdnsRecords) | **POST** /dns/list-rdns-records |  |
 
+
+## `addDnsRecord()`
+
+```php
+addDnsRecord($add_dns_record_request_content): \HostAfrica\SDK\Model\AddDnsRecordResponseContent
+```
+
+
+
+Adds a DNS record to a zone via DNSManager.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: BearerAuth
+$config = HostAfrica\SDK\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new HostAfrica\SDK\Api\DNSApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$add_dns_record_request_content = new \HostAfrica\SDK\Model\AddDnsRecordRequestContent(); // \HostAfrica\SDK\Model\AddDnsRecordRequestContent
+
+try {
+    $result = $apiInstance->addDnsRecord($add_dns_record_request_content);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling DNSApi->addDnsRecord: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **add_dns_record_request_content** | [**\HostAfrica\SDK\Model\AddDnsRecordRequestContent**](../Model/AddDnsRecordRequestContent.md)|  | |
+
+### Return type
+
+[**\HostAfrica\SDK\Model\AddDnsRecordResponseContent**](../Model/AddDnsRecordResponseContent.md)
+
+### Authorization
+
+[BearerAuth](../../README.md#BearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
 
 ## `createRdnsRecord()`
 
@@ -57,6 +123,66 @@ try {
 ### Return type
 
 [**\HostAfrica\SDK\Model\CreateRdnsRecordResponseContent**](../Model/CreateRdnsRecordResponseContent.md)
+
+### Authorization
+
+[BearerAuth](../../README.md#BearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `deleteDnsRecord()`
+
+```php
+deleteDnsRecord($delete_dns_record_request_content): \HostAfrica\SDK\Model\DeleteDnsRecordResponseContent
+```
+
+
+
+Deletes a DNS record from a zone via DNSManager.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: BearerAuth
+$config = HostAfrica\SDK\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new HostAfrica\SDK\Api\DNSApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$delete_dns_record_request_content = new \HostAfrica\SDK\Model\DeleteDnsRecordRequestContent(); // \HostAfrica\SDK\Model\DeleteDnsRecordRequestContent
+
+try {
+    $result = $apiInstance->deleteDnsRecord($delete_dns_record_request_content);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling DNSApi->deleteDnsRecord: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **delete_dns_record_request_content** | [**\HostAfrica\SDK\Model\DeleteDnsRecordRequestContent**](../Model/DeleteDnsRecordRequestContent.md)|  | |
+
+### Return type
+
+[**\HostAfrica\SDK\Model\DeleteDnsRecordResponseContent**](../Model/DeleteDnsRecordResponseContent.md)
 
 ### Authorization
 
@@ -125,6 +251,240 @@ try {
 ### HTTP request headers
 
 - **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `editDnsRecord()`
+
+```php
+editDnsRecord($edit_dns_record_request_content): \HostAfrica\SDK\Model\EditDnsRecordResponseContent
+```
+
+
+
+Edits a DNS record in a zone via DNSManager.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: BearerAuth
+$config = HostAfrica\SDK\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new HostAfrica\SDK\Api\DNSApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$edit_dns_record_request_content = new \HostAfrica\SDK\Model\EditDnsRecordRequestContent(); // \HostAfrica\SDK\Model\EditDnsRecordRequestContent
+
+try {
+    $result = $apiInstance->editDnsRecord($edit_dns_record_request_content);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling DNSApi->editDnsRecord: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **edit_dns_record_request_content** | [**\HostAfrica\SDK\Model\EditDnsRecordRequestContent**](../Model/EditDnsRecordRequestContent.md)|  | |
+
+### Return type
+
+[**\HostAfrica\SDK\Model\EditDnsRecordResponseContent**](../Model/EditDnsRecordResponseContent.md)
+
+### Authorization
+
+[BearerAuth](../../README.md#BearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `getDnsZoneDetails()`
+
+```php
+getDnsZoneDetails($get_dns_zone_details_request_content): \HostAfrica\SDK\Model\GetDnsZoneDetailsResponseContent
+```
+
+
+
+Retrieves DNS zone details and records for an owned domain.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: BearerAuth
+$config = HostAfrica\SDK\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new HostAfrica\SDK\Api\DNSApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$get_dns_zone_details_request_content = new \HostAfrica\SDK\Model\GetDnsZoneDetailsRequestContent(); // \HostAfrica\SDK\Model\GetDnsZoneDetailsRequestContent
+
+try {
+    $result = $apiInstance->getDnsZoneDetails($get_dns_zone_details_request_content);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling DNSApi->getDnsZoneDetails: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **get_dns_zone_details_request_content** | [**\HostAfrica\SDK\Model\GetDnsZoneDetailsRequestContent**](../Model/GetDnsZoneDetailsRequestContent.md)|  | |
+
+### Return type
+
+[**\HostAfrica\SDK\Model\GetDnsZoneDetailsResponseContent**](../Model/GetDnsZoneDetailsResponseContent.md)
+
+### Authorization
+
+[BearerAuth](../../README.md#BearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `listDnsCreateCandidates()`
+
+```php
+listDnsCreateCandidates(): \HostAfrica\SDK\Model\ListDnsCreateCandidatesResponseContent
+```
+
+
+
+Lists domains and services eligible for new DNS zone creation.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: BearerAuth
+$config = HostAfrica\SDK\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new HostAfrica\SDK\Api\DNSApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+
+try {
+    $result = $apiInstance->listDnsCreateCandidates();
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling DNSApi->listDnsCreateCandidates: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+[**\HostAfrica\SDK\Model\ListDnsCreateCandidatesResponseContent**](../Model/ListDnsCreateCandidatesResponseContent.md)
+
+### Authorization
+
+[BearerAuth](../../README.md#BearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `listDnsZones()`
+
+```php
+listDnsZones(): \HostAfrica\SDK\Model\ListDnsZonesResponseContent
+```
+
+
+
+Lists DNS zones belonging to the authenticated client.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: BearerAuth
+$config = HostAfrica\SDK\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new HostAfrica\SDK\Api\DNSApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+
+try {
+    $result = $apiInstance->listDnsZones();
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling DNSApi->listDnsZones: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+[**\HostAfrica\SDK\Model\ListDnsZonesResponseContent**](../Model/ListDnsZonesResponseContent.md)
+
+### Authorization
+
+[BearerAuth](../../README.md#BearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
