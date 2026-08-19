@@ -11,6 +11,7 @@ class RetryablePaths
     private static array $paths = [
         '/vps/list-vps-services' => true,
         '/vps/get-details' => true,
+        '/vps/get-encrypted-password' => true,
         '/vps/get-config' => true,
         '/vps/novnc-console' => true,
         '/vps/list-backups' => true,

@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 **memory** | [**\HostAfrica\SDK\Model\VpsMemoryInfo**](VpsMemoryInfo.md) |  |
 **disk** | [**\HostAfrica\SDK\Model\VpsDiskInfo**](VpsDiskInfo.md) |  |
 **network_rate** | [**\HostAfrica\SDK\Model\VpsNetworkRate**](VpsNetworkRate.md) |  | [optional]
-**ip_addresses** | **string[]** | List of IP addresses assigned to the VPS |
+**ip_addresses** | [**\HostAfrica\SDK\Model\VpsIpAddressDetail[]**](VpsIpAddressDetail.md) | List of IP addresses assigned to the VPS, including subnet, gateway, and MAC |
 **credentials** | [**\HostAfrica\SDK\Model\VpsCredentials**](VpsCredentials.md) |  |
 **available_features** | [**\HostAfrica\SDK\Model\VpsAvailableFeatures**](VpsAvailableFeatures.md) |  |
 **os_info** | [**\HostAfrica\SDK\Model\VpsOsInfo**](VpsOsInfo.md) |  | [optional]

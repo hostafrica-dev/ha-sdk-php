@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **uptime** | **string** | Uptime in human-readable format | [optional]
 **uptime_seconds** | **int** | Uptime in seconds | [optional]
 **hostname** | **string** | Hostname of the VM | [optional]
-**boot_devices** | **string** | Boot devices configuration | [optional]
+**boot_devices** | **string[]** | Boot devices configuration (e.g., scsi0, scsi1) | [optional]
 **vmid** | **string** | Proxmox VM ID |
 **node** | **string** | Proxmox node name |
 **virtualization** | **string** | Virtualization type (qemu or lxc) |

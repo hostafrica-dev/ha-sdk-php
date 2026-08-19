@@ -6,6 +6,7 @@ All URIs are relative to https://api.hostafrica.com, except if the operation def
 
 | Method | HTTP request | Description |
 | ------------- | ------------- | ------------- |
+| [**getEncryptedPassword()**](VPSManagementApi.md#getEncryptedPassword) | **POST** /vps/get-encrypted-password |  |
 | [**getVpsConfig()**](VPSManagementApi.md#getVpsConfig) | **POST** /vps/get-config |  |
 | [**getVpsDetails()**](VPSManagementApi.md#getVpsDetails) | **POST** /vps/get-details |  |
 | [**listIsos()**](VPSManagementApi.md#listIsos) | **POST** /vps/list-isos |  |
@@ -15,6 +16,66 @@ All URIs are relative to https://api.hostafrica.com, except if the operation def
 | [**triggerReinstall()**](VPSManagementApi.md#triggerReinstall) | **POST** /vps/trigger-reinstall |  |
 | [**updateVpsConfig()**](VPSManagementApi.md#updateVpsConfig) | **POST** /vps/update-config |  |
 
+
+## `getEncryptedPassword()`
+
+```php
+getEncryptedPassword($get_encrypted_password_request_content): \HostAfrica\SDK\Model\GetEncryptedPasswordResponseContent
+```
+
+
+
+Retrieves the VPS username and root password without exposing plaintext over the API. Send a PEM-encoded RSA 4096-bit public key; the API encrypts the password with RSA-OAEP (SHA-256), and returns base64 ciphertext plus encryption metadata. Never send the private key. Invalid or non-4096-bit keys return HTTP 422 ValidationError. Generate a key with: openssl genrsa -out private.pem 4096 && openssl rsa -in private.pem -pubout -out public.pem. Decrypt with: echo CIPHERTEXT | base64 -d | openssl pkeyutl -decrypt -inkey private.pem -pkeyopt rsa_padding_mode:oaep -pkeyopt rsa_oaep_md:sha256 -pkeyopt rsa_mgf1_md:sha256 (macOS: base64 -D).
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: BearerAuth
+$config = HostAfrica\SDK\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new HostAfrica\SDK\Api\VPSManagementApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$get_encrypted_password_request_content = new \HostAfrica\SDK\Model\GetEncryptedPasswordRequestContent(); // \HostAfrica\SDK\Model\GetEncryptedPasswordRequestContent
+
+try {
+    $result = $apiInstance->getEncryptedPassword($get_encrypted_password_request_content);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling VPSManagementApi->getEncryptedPassword: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **get_encrypted_password_request_content** | [**\HostAfrica\SDK\Model\GetEncryptedPasswordRequestContent**](../Model/GetEncryptedPasswordRequestContent.md)|  | |
+
+### Return type
+
+[**\HostAfrica\SDK\Model\GetEncryptedPasswordResponseContent**](../Model/GetEncryptedPasswordResponseContent.md)
+
+### Authorization
+
+[BearerAuth](../../README.md#BearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
 
 ## `getVpsConfig()`
 
@@ -84,7 +145,7 @@ getVpsDetails($get_vps_details_request_content): \HostAfrica\SDK\Model\GetVpsDet
 
 
 
-Gets detailed information about a VPS service including configuration, network settings, and statistics
+Gets detailed information about a VPS service including configuration, network settings, and statistics. Credentials.password is always \"<redacted>\"; plaintext passwords are never returned. To retrieve the password securely, use GetEncryptedPassword (/vps/get-encrypted-password).
 
 ### Example
 

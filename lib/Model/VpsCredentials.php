@@ -343,7 +343,7 @@ class VpsCredentials implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets password
      *
-     * @param string $password Password for VPS access
+     * @param string $password Password for VPS access. Always returned as \"<redacted>\" from get-details; plaintext passwords are never included in API responses.
      *
      * @return self
      */

@@ -72,6 +72,18 @@ class VPSManagementApiTest extends TestCase
     }
 
     /**
+     * Test case for getEncryptedPassword
+     *
+     * .
+     *
+     */
+    public function testGetEncryptedPassword()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test case for getVpsConfig
      *
      * .

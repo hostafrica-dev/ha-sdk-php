@@ -109,6 +109,7 @@ docs/Model/EditBackupScheduleRequestContent.md
 docs/Model/EditBackupScheduleResponseContent.md
 docs/Model/EditDnsRecordRequestContent.md
 docs/Model/EditDnsRecordResponseContent.md
+docs/Model/EncryptedPasswordResponseData.md
 docs/Model/FirewallListResponseData.md
 docs/Model/FirewallMoveDirection.md
 docs/Model/FirewallMoveResponseData.md
@@ -128,6 +129,8 @@ docs/Model/GetDomainContactsResponseContent.md
 docs/Model/GetDomainData.md
 docs/Model/GetDomainRequestContent.md
 docs/Model/GetDomainResponseContent.md
+docs/Model/GetEncryptedPasswordRequestContent.md
+docs/Model/GetEncryptedPasswordResponseContent.md
 docs/Model/GetNoVncConsoleRequestContent.md
 docs/Model/GetNoVncConsoleResponseContent.md
 docs/Model/GetVpsConfigRequestContent.md
@@ -188,6 +191,7 @@ docs/Model/OperationStatus.md
 docs/Model/Order.md
 docs/Model/OrderLastAttempt.md
 docs/Model/OrderWarning.md
+docs/Model/PasswordEncryptionInfo.md
 docs/Model/PaymentError.md
 docs/Model/PaymentStatus.md
 docs/Model/PowerTask.md
@@ -284,6 +288,7 @@ docs/Model/VpsCpuInfo.md
 docs/Model/VpsCredentials.md
 docs/Model/VpsDetailsResponse.md
 docs/Model/VpsDiskInfo.md
+docs/Model/VpsIpAddressDetail.md
 docs/Model/VpsMemoryInfo.md
 docs/Model/VpsNetworkRate.md
 docs/Model/VpsOsInfo.md
@@ -402,6 +407,7 @@ lib/Model/EditBackupScheduleRequestContent.php
 lib/Model/EditBackupScheduleResponseContent.php
 lib/Model/EditDnsRecordRequestContent.php
 lib/Model/EditDnsRecordResponseContent.php
+lib/Model/EncryptedPasswordResponseData.php
 lib/Model/FirewallListResponseData.php
 lib/Model/FirewallMoveDirection.php
 lib/Model/FirewallMoveResponseData.php
@@ -421,6 +427,8 @@ lib/Model/GetDomainContactsResponseContent.php
 lib/Model/GetDomainData.php
 lib/Model/GetDomainRequestContent.php
 lib/Model/GetDomainResponseContent.php
+lib/Model/GetEncryptedPasswordRequestContent.php
+lib/Model/GetEncryptedPasswordResponseContent.php
 lib/Model/GetNoVncConsoleRequestContent.php
 lib/Model/GetNoVncConsoleResponseContent.php
 lib/Model/GetVpsConfigRequestContent.php
@@ -482,6 +490,7 @@ lib/Model/OperationStatus.php
 lib/Model/Order.php
 lib/Model/OrderLastAttempt.php
 lib/Model/OrderWarning.php
+lib/Model/PasswordEncryptionInfo.php
 lib/Model/PaymentError.php
 lib/Model/PaymentStatus.php
 lib/Model/PowerTask.php
@@ -578,6 +587,7 @@ lib/Model/VpsCpuInfo.php
 lib/Model/VpsCredentials.php
 lib/Model/VpsDetailsResponse.php
 lib/Model/VpsDiskInfo.php
+lib/Model/VpsIpAddressDetail.php
 lib/Model/VpsMemoryInfo.php
 lib/Model/VpsNetworkRate.php
 lib/Model/VpsOsInfo.php
@@ -693,6 +703,7 @@ test/Model/EditBackupScheduleRequestContentTest.php
 test/Model/EditBackupScheduleResponseContentTest.php
 test/Model/EditDnsRecordRequestContentTest.php
 test/Model/EditDnsRecordResponseContentTest.php
+test/Model/EncryptedPasswordResponseDataTest.php
 test/Model/FirewallListResponseDataTest.php
 test/Model/FirewallMoveDirectionTest.php
 test/Model/FirewallMoveResponseDataTest.php
@@ -712,6 +723,8 @@ test/Model/GetDomainContactsResponseContentTest.php
 test/Model/GetDomainDataTest.php
 test/Model/GetDomainRequestContentTest.php
 test/Model/GetDomainResponseContentTest.php
+test/Model/GetEncryptedPasswordRequestContentTest.php
+test/Model/GetEncryptedPasswordResponseContentTest.php
 test/Model/GetNoVncConsoleRequestContentTest.php
 test/Model/GetNoVncConsoleResponseContentTest.php
 test/Model/GetVpsConfigRequestContentTest.php
@@ -772,6 +785,7 @@ test/Model/OperationStatusTest.php
 test/Model/OrderLastAttemptTest.php
 test/Model/OrderTest.php
 test/Model/OrderWarningTest.php
+test/Model/PasswordEncryptionInfoTest.php
 test/Model/PaymentErrorTest.php
 test/Model/PaymentStatusTest.php
 test/Model/PowerTaskActionTest.php
@@ -868,6 +882,7 @@ test/Model/VpsCpuInfoTest.php
 test/Model/VpsCredentialsTest.php
 test/Model/VpsDetailsResponseTest.php
 test/Model/VpsDiskInfoTest.php
+test/Model/VpsIpAddressDetailTest.php
 test/Model/VpsMemoryInfoTest.php
 test/Model/VpsNetworkRateTest.php
 test/Model/VpsOsInfoTest.php

@@ -58,7 +58,10 @@ class NoVncConsoleDetails implements ModelInterface, ArrayAccess, \JsonSerializa
       * @var string[]
       */
     protected static $openAPITypes = [
-        'novnc_redirect_url' => 'string'
+        'novnc_redirect_url' => 'string',
+        'mode' => 'string',
+        'websocket_url' => 'string',
+        'password' => 'string'
     ];
 
     /**
@@ -69,7 +72,10 @@ class NoVncConsoleDetails implements ModelInterface, ArrayAccess, \JsonSerializa
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
-        'novnc_redirect_url' => null
+        'novnc_redirect_url' => null,
+        'mode' => null,
+        'websocket_url' => null,
+        'password' => null
     ];
 
     /**
@@ -78,7 +84,10 @@ class NoVncConsoleDetails implements ModelInterface, ArrayAccess, \JsonSerializa
       * @var boolean[]
       */
     protected static array $openAPINullables = [
-        'novnc_redirect_url' => false
+        'novnc_redirect_url' => false,
+        'mode' => false,
+        'websocket_url' => false,
+        'password' => false
     ];
 
     /**
@@ -167,7 +176,10 @@ class NoVncConsoleDetails implements ModelInterface, ArrayAccess, \JsonSerializa
      * @var string[]
      */
     protected static $attributeMap = [
-        'novnc_redirect_url' => 'novnc_redirect_url'
+        'novnc_redirect_url' => 'novnc_redirect_url',
+        'mode' => 'mode',
+        'websocket_url' => 'websocket_url',
+        'password' => 'password'
     ];
 
     /**
@@ -176,7 +188,10 @@ class NoVncConsoleDetails implements ModelInterface, ArrayAccess, \JsonSerializa
      * @var string[]
      */
     protected static $setters = [
-        'novnc_redirect_url' => 'setNovncRedirectUrl'
+        'novnc_redirect_url' => 'setNovncRedirectUrl',
+        'mode' => 'setMode',
+        'websocket_url' => 'setWebsocketUrl',
+        'password' => 'setPassword'
     ];
 
     /**
@@ -185,7 +200,10 @@ class NoVncConsoleDetails implements ModelInterface, ArrayAccess, \JsonSerializa
      * @var string[]
      */
     protected static $getters = [
-        'novnc_redirect_url' => 'getNovncRedirectUrl'
+        'novnc_redirect_url' => 'getNovncRedirectUrl',
+        'mode' => 'getMode',
+        'websocket_url' => 'getWebsocketUrl',
+        'password' => 'getPassword'
     ];
 
     /**
@@ -246,6 +264,9 @@ class NoVncConsoleDetails implements ModelInterface, ArrayAccess, \JsonSerializa
     public function __construct(?array $data = null)
     {
         $this->setIfExists('novnc_redirect_url', $data ?? [], null);
+        $this->setIfExists('mode', $data ?? [], null);
+        $this->setIfExists('websocket_url', $data ?? [], null);
+        $this->setIfExists('password', $data ?? [], null);
     }
 
     /**
@@ -275,9 +296,6 @@ class NoVncConsoleDetails implements ModelInterface, ArrayAccess, \JsonSerializa
     {
         $invalidProperties = [];
 
-        if ($this->container['novnc_redirect_url'] === null) {
-            $invalidProperties[] = "'novnc_redirect_url' can't be null";
-        }
         return $invalidProperties;
     }
 
@@ -296,7 +314,7 @@ class NoVncConsoleDetails implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Gets novnc_redirect_url
      *
-     * @return string
+     * @return string|null
      */
     public function getNovncRedirectUrl()
     {
@@ -306,7 +324,7 @@ class NoVncConsoleDetails implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets novnc_redirect_url
      *
-     * @param string $novnc_redirect_url Redirect URL for the noVNC console
+     * @param string|null $novnc_redirect_url Redirect URL for the noVNC console
      *
      * @return self
      */
@@ -316,6 +334,87 @@ class NoVncConsoleDetails implements ModelInterface, ArrayAccess, \JsonSerializa
             throw new \InvalidArgumentException('non-nullable novnc_redirect_url cannot be null');
         }
         $this->container['novnc_redirect_url'] = $novnc_redirect_url;
+
+        return $this;
+    }
+
+    /**
+     * Gets mode
+     *
+     * @return string|null
+     */
+    public function getMode()
+    {
+        return $this->container['mode'];
+    }
+
+    /**
+     * Sets mode
+     *
+     * @param string|null $mode Console connection mode
+     *
+     * @return self
+     */
+    public function setMode($mode)
+    {
+        if (is_null($mode)) {
+            throw new \InvalidArgumentException('non-nullable mode cannot be null');
+        }
+        $this->container['mode'] = $mode;
+
+        return $this;
+    }
+
+    /**
+     * Gets websocket_url
+     *
+     * @return string|null
+     */
+    public function getWebsocketUrl()
+    {
+        return $this->container['websocket_url'];
+    }
+
+    /**
+     * Sets websocket_url
+     *
+     * @param string|null $websocket_url WebSocket URL for proxied console access
+     *
+     * @return self
+     */
+    public function setWebsocketUrl($websocket_url)
+    {
+        if (is_null($websocket_url)) {
+            throw new \InvalidArgumentException('non-nullable websocket_url cannot be null');
+        }
+        $this->container['websocket_url'] = $websocket_url;
+
+        return $this;
+    }
+
+    /**
+     * Gets password
+     *
+     * @return string|null
+     */
+    public function getPassword()
+    {
+        return $this->container['password'];
+    }
+
+    /**
+     * Sets password
+     *
+     * @param string|null $password Password for proxied console access
+     *
+     * @return self
+     */
+    public function setPassword($password)
+    {
+        if (is_null($password)) {
+            throw new \InvalidArgumentException('non-nullable password cannot be null');
+        }
+        $this->container['password'] = $password;
 
         return $this;
     }

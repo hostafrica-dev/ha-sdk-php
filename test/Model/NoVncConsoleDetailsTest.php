@@ -87,4 +87,31 @@ class NoVncConsoleDetailsTest extends TestCase
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
+
+    /**
+     * Test attribute "mode"
+     */
+    public function testPropertyMode()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "websocket_url"
+     */
+    public function testPropertyWebsocketUrl()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "password"
+     */
+    public function testPropertyPassword()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
 }

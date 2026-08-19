@@ -63,7 +63,7 @@ class VpsDetailsResponse implements ModelInterface, ArrayAccess, \JsonSerializab
         'memory' => '\HostAfrica\SDK\Model\VpsMemoryInfo',
         'disk' => '\HostAfrica\SDK\Model\VpsDiskInfo',
         'network_rate' => '\HostAfrica\SDK\Model\VpsNetworkRate',
-        'ip_addresses' => 'string[]',
+        'ip_addresses' => '\HostAfrica\SDK\Model\VpsIpAddressDetail[]',
         'credentials' => '\HostAfrica\SDK\Model\VpsCredentials',
         'available_features' => '\HostAfrica\SDK\Model\VpsAvailableFeatures',
         'os_info' => '\HostAfrica\SDK\Model\VpsOsInfo'
@@ -541,7 +541,7 @@ class VpsDetailsResponse implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Gets ip_addresses
      *
-     * @return string[]
+     * @return \HostAfrica\SDK\Model\VpsIpAddressDetail[]
      */
     public function getIpAddresses()
     {
@@ -551,7 +551,7 @@ class VpsDetailsResponse implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Sets ip_addresses
      *
-     * @param string[] $ip_addresses List of IP addresses assigned to the VPS
+     * @param \HostAfrica\SDK\Model\VpsIpAddressDetail[] $ip_addresses List of IP addresses assigned to the VPS, including subnet, gateway, and MAC
      *
      * @return self
      */

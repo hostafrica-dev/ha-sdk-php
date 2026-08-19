@@ -62,7 +62,7 @@ class VpsVmInfo implements ModelInterface, ArrayAccess, \JsonSerializable
         'uptime' => 'string',
         'uptime_seconds' => 'int',
         'hostname' => 'string',
-        'boot_devices' => 'string',
+        'boot_devices' => 'string[]',
         'vmid' => 'string',
         'node' => 'string',
         'virtualization' => 'string'
@@ -471,7 +471,7 @@ class VpsVmInfo implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets boot_devices
      *
-     * @return string|null
+     * @return string[]|null
      */
     public function getBootDevices()
     {
@@ -481,7 +481,7 @@ class VpsVmInfo implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets boot_devices
      *
-     * @param string|null $boot_devices Boot devices configuration
+     * @param string[]|null $boot_devices Boot devices configuration (e.g., scsi0, scsi1)
      *
      * @return self
      */
