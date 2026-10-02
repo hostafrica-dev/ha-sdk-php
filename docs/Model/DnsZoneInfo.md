@@ -13,5 +13,6 @@ Name | Type | Description | Notes
 **package_name** | **string** | Product or package name for the zone | [optional]
 **has_hosting** | [**\HostAfrica\SDK\Model\DomainHostingLink**](DomainHostingLink.md) |  | [optional]
 **has_dns_manager_zone** | **bool** | Whether a DNS Manager zone exists for this domain name |
+**backend** | [**\HostAfrica\SDK\Model\DnsBackend**](DnsBackend.md) |  | [optional]
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

@@ -57,7 +57,8 @@ class GetDnsZoneDetailsRequestContent implements ModelInterface, ArrayAccess, \J
       * @var string[]
       */
     protected static $openAPITypes = [
-        'domain_id' => 'string'
+        'domain_id' => 'string',
+        'backend' => '\HostAfrica\SDK\Model\DnsBackend'
     ];
 
     /**
@@ -68,7 +69,8 @@ class GetDnsZoneDetailsRequestContent implements ModelInterface, ArrayAccess, \J
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
-        'domain_id' => null
+        'domain_id' => null,
+        'backend' => null
     ];
 
     /**
@@ -77,7 +79,8 @@ class GetDnsZoneDetailsRequestContent implements ModelInterface, ArrayAccess, \J
       * @var boolean[]
       */
     protected static array $openAPINullables = [
-        'domain_id' => false
+        'domain_id' => false,
+        'backend' => false
     ];
 
     /**
@@ -166,7 +169,8 @@ class GetDnsZoneDetailsRequestContent implements ModelInterface, ArrayAccess, \J
      * @var string[]
      */
     protected static $attributeMap = [
-        'domain_id' => 'domain_id'
+        'domain_id' => 'domain_id',
+        'backend' => 'backend'
     ];
 
     /**
@@ -175,7 +179,8 @@ class GetDnsZoneDetailsRequestContent implements ModelInterface, ArrayAccess, \J
      * @var string[]
      */
     protected static $setters = [
-        'domain_id' => 'setDomainId'
+        'domain_id' => 'setDomainId',
+        'backend' => 'setBackend'
     ];
 
     /**
@@ -184,7 +189,8 @@ class GetDnsZoneDetailsRequestContent implements ModelInterface, ArrayAccess, \J
      * @var string[]
      */
     protected static $getters = [
-        'domain_id' => 'getDomainId'
+        'domain_id' => 'getDomainId',
+        'backend' => 'getBackend'
     ];
 
     /**
@@ -245,6 +251,7 @@ class GetDnsZoneDetailsRequestContent implements ModelInterface, ArrayAccess, \J
     public function __construct(?array $data = null)
     {
         $this->setIfExists('domain_id', $data ?? [], null);
+        $this->setIfExists('backend', $data ?? [], null);
     }
 
     /**
@@ -315,6 +322,33 @@ class GetDnsZoneDetailsRequestContent implements ModelInterface, ArrayAccess, \J
             throw new \InvalidArgumentException('non-nullable domain_id cannot be null');
         }
         $this->container['domain_id'] = $domain_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets backend
+     *
+     * @return \HostAfrica\SDK\Model\DnsBackend|null
+     */
+    public function getBackend()
+    {
+        return $this->container['backend'];
+    }
+
+    /**
+     * Sets backend
+     *
+     * @param \HostAfrica\SDK\Model\DnsBackend|null $backend backend
+     *
+     * @return self
+     */
+    public function setBackend($backend)
+    {
+        if (is_null($backend)) {
+            throw new \InvalidArgumentException('non-nullable backend cannot be null');
+        }
+        $this->container['backend'] = $backend;
 
         return $this;
     }

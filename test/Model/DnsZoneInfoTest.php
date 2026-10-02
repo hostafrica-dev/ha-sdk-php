@@ -159,4 +159,13 @@ class DnsZoneInfoTest extends TestCase
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
+
+    /**
+     * Test attribute "backend"
+     */
+    public function testPropertyBackend()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
 }

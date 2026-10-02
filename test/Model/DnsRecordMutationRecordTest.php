@@ -34,7 +34,7 @@ use PHPUnit\Framework\TestCase;
  * DnsRecordMutationRecordTest Class Doc Comment
  *
  * @category    Class
- * @description DNS record fields for add, edit, or delete via DNSManager.  See &#x60;DnsRecordInfo&#x60; for how &#x60;content&#x60; and structured fields map to upstream record data. Delete requires only &#x60;id&#x60;, &#x60;name&#x60;, and &#x60;type&#x60;.
+ * @description DNS record fields for add, edit, or delete via DNSManager.  See &#x60;DnsRecordInfo&#x60; for how &#x60;content&#x60; and structured fields map to upstream record data. Delete requires only &#x60;id&#x60;, &#x60;name&#x60;, and &#x60;type&#x60;. For edit and delete, &#x60;id&#x60; must be the numeric zone line from get-dns-zone-details (a positive integer string).
  * @package     HostAfrica\SDK
  * @author      OpenAPI Generator team
  * @link        https://openapi-generator.tech

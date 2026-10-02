@@ -98,6 +98,33 @@ class AddDnsRecordRequestContentTest extends TestCase
     }
 
     /**
+     * Test attribute "domain_id"
+     */
+    public function testPropertyDomainId()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "service_id"
+     */
+    public function testPropertyServiceId()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "backend"
+     */
+    public function testPropertyBackend()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "record"
      */
     public function testPropertyRecord()

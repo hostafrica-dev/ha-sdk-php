@@ -59,6 +59,9 @@ class DeleteDnsRecordRequestContent implements ModelInterface, ArrayAccess, \Jso
     protected static $openAPITypes = [
         'domain_name' => 'string',
         'zone_id' => 'string',
+        'domain_id' => 'string',
+        'service_id' => 'int',
+        'backend' => '\HostAfrica\SDK\Model\DnsBackend',
         'record' => '\HostAfrica\SDK\Model\DnsRecordMutationRecord'
     ];
 
@@ -72,6 +75,9 @@ class DeleteDnsRecordRequestContent implements ModelInterface, ArrayAccess, \Jso
     protected static $openAPIFormats = [
         'domain_name' => null,
         'zone_id' => null,
+        'domain_id' => null,
+        'service_id' => 'int32',
+        'backend' => null,
         'record' => null
     ];
 
@@ -83,6 +89,9 @@ class DeleteDnsRecordRequestContent implements ModelInterface, ArrayAccess, \Jso
     protected static array $openAPINullables = [
         'domain_name' => false,
         'zone_id' => false,
+        'domain_id' => false,
+        'service_id' => false,
+        'backend' => false,
         'record' => false
     ];
 
@@ -174,6 +183,9 @@ class DeleteDnsRecordRequestContent implements ModelInterface, ArrayAccess, \Jso
     protected static $attributeMap = [
         'domain_name' => 'domain_name',
         'zone_id' => 'zone_id',
+        'domain_id' => 'domain_id',
+        'service_id' => 'service_id',
+        'backend' => 'backend',
         'record' => 'record'
     ];
 
@@ -185,6 +197,9 @@ class DeleteDnsRecordRequestContent implements ModelInterface, ArrayAccess, \Jso
     protected static $setters = [
         'domain_name' => 'setDomainName',
         'zone_id' => 'setZoneId',
+        'domain_id' => 'setDomainId',
+        'service_id' => 'setServiceId',
+        'backend' => 'setBackend',
         'record' => 'setRecord'
     ];
 
@@ -196,6 +211,9 @@ class DeleteDnsRecordRequestContent implements ModelInterface, ArrayAccess, \Jso
     protected static $getters = [
         'domain_name' => 'getDomainName',
         'zone_id' => 'getZoneId',
+        'domain_id' => 'getDomainId',
+        'service_id' => 'getServiceId',
+        'backend' => 'getBackend',
         'record' => 'getRecord'
     ];
 
@@ -258,6 +276,9 @@ class DeleteDnsRecordRequestContent implements ModelInterface, ArrayAccess, \Jso
     {
         $this->setIfExists('domain_name', $data ?? [], null);
         $this->setIfExists('zone_id', $data ?? [], null);
+        $this->setIfExists('domain_id', $data ?? [], null);
+        $this->setIfExists('service_id', $data ?? [], null);
+        $this->setIfExists('backend', $data ?? [], null);
         $this->setIfExists('record', $data ?? [], null);
     }
 
@@ -288,9 +309,6 @@ class DeleteDnsRecordRequestContent implements ModelInterface, ArrayAccess, \Jso
     {
         $invalidProperties = [];
 
-        if ($this->container['zone_id'] === null) {
-            $invalidProperties[] = "'zone_id' can't be null";
-        }
         if ($this->container['record'] === null) {
             $invalidProperties[] = "'record' can't be null";
         }
@@ -322,7 +340,7 @@ class DeleteDnsRecordRequestContent implements ModelInterface, ArrayAccess, \Jso
     /**
      * Sets domain_name
      *
-     * @param string|null $domain_name DNS zone domain name (FQDN); optional when zone_id is provided
+     * @param string|null $domain_name DNS zone domain name (FQDN); optional for dns_manager when zone_id is provided. Not forwarded on DirectAdmin mutations.
      *
      * @return self
      */
@@ -339,7 +357,7 @@ class DeleteDnsRecordRequestContent implements ModelInterface, ArrayAccess, \Jso
     /**
      * Gets zone_id
      *
-     * @return string
+     * @return string|null
      */
     public function getZoneId()
     {
@@ -349,7 +367,7 @@ class DeleteDnsRecordRequestContent implements ModelInterface, ArrayAccess, \Jso
     /**
      * Sets zone_id
      *
-     * @param string $zone_id DNS zone identifier from list-dns-zones or get-dns-zone-details
+     * @param string|null $zone_id DNS zone identifier from list-dns-zones or get-dns-zone-details; required for dns_manager / legacy callers
      *
      * @return self
      */
@@ -359,6 +377,87 @@ class DeleteDnsRecordRequestContent implements ModelInterface, ArrayAccess, \Jso
             throw new \InvalidArgumentException('non-nullable zone_id cannot be null');
         }
         $this->container['zone_id'] = $zone_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets domain_id
+     *
+     * @return string|null
+     */
+    public function getDomainId()
+    {
+        return $this->container['domain_id'];
+    }
+
+    /**
+     * Sets domain_id
+     *
+     * @param string|null $domain_id WHMCS domain id from list-dns-zones; required when backend is directadmin
+     *
+     * @return self
+     */
+    public function setDomainId($domain_id)
+    {
+        if (is_null($domain_id)) {
+            throw new \InvalidArgumentException('non-nullable domain_id cannot be null');
+        }
+        $this->container['domain_id'] = $domain_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets service_id
+     *
+     * @return int|null
+     */
+    public function getServiceId()
+    {
+        return $this->container['service_id'];
+    }
+
+    /**
+     * Sets service_id
+     *
+     * @param int|null $service_id Optional WHMCS hosting service id from list-dns-zones hosting_id. Not forwarded on DirectAdmin mutations.
+     *
+     * @return self
+     */
+    public function setServiceId($service_id)
+    {
+        if (is_null($service_id)) {
+            throw new \InvalidArgumentException('non-nullable service_id cannot be null');
+        }
+        $this->container['service_id'] = $service_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets backend
+     *
+     * @return \HostAfrica\SDK\Model\DnsBackend|null
+     */
+    public function getBackend()
+    {
+        return $this->container['backend'];
+    }
+
+    /**
+     * Sets backend
+     *
+     * @param \HostAfrica\SDK\Model\DnsBackend|null $backend backend
+     *
+     * @return self
+     */
+    public function setBackend($backend)
+    {
+        if (is_null($backend)) {
+            throw new \InvalidArgumentException('non-nullable backend cannot be null');
+        }
+        $this->container['backend'] = $backend;
 
         return $this;
     }

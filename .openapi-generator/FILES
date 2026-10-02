@@ -3,6 +3,7 @@
 .travis.yml
 composer.json
 docs/Api/BackupsApi.md
+docs/Api/BillingApi.md
 docs/Api/ConsoleAccessApi.md
 docs/Api/DNSApi.md
 docs/Api/DomainsApi.md
@@ -80,6 +81,7 @@ docs/Model/DeleteSnapshotJobRequestContent.md
 docs/Model/DeleteSnapshotJobResponseContent.md
 docs/Model/DeleteSnapshotRequestContent.md
 docs/Model/DeleteSnapshotResponseContent.md
+docs/Model/DnsBackend.md
 docs/Model/DnsCreateCandidateInfo.md
 docs/Model/DnsRecordInfo.md
 docs/Model/DnsRecordMutationData.md
@@ -131,6 +133,9 @@ docs/Model/GetDomainRequestContent.md
 docs/Model/GetDomainResponseContent.md
 docs/Model/GetEncryptedPasswordRequestContent.md
 docs/Model/GetEncryptedPasswordResponseContent.md
+docs/Model/GetInvoiceDetailsRequestContent.md
+docs/Model/GetInvoiceDetailsResponseContent.md
+docs/Model/GetInvoiceDetailsResponseData.md
 docs/Model/GetNoVncConsoleRequestContent.md
 docs/Model/GetNoVncConsoleResponseContent.md
 docs/Model/GetVpsConfigRequestContent.md
@@ -139,6 +144,12 @@ docs/Model/GetVpsDetailsRequestContent.md
 docs/Model/GetVpsDetailsResponseContent.md
 docs/Model/InternalServiceErrorResponseContent.md
 docs/Model/InvalidStateErrorResponseContent.md
+docs/Model/InvoiceDetails.md
+docs/Model/InvoiceIssuedTo.md
+docs/Model/InvoiceIssuedToTax.md
+docs/Model/InvoiceItem.md
+docs/Model/InvoiceSummary.md
+docs/Model/InvoiceTransaction.md
 docs/Model/ListBackupSchedulesRequestContent.md
 docs/Model/ListBackupSchedulesResponseContent.md
 docs/Model/ListBackupsRequestContent.md
@@ -156,6 +167,8 @@ docs/Model/ListDomainsRequiringDataResponseContent.md
 docs/Model/ListDomainsResponseContent.md
 docs/Model/ListFirewallRulesRequestContent.md
 docs/Model/ListFirewallRulesResponseContent.md
+docs/Model/ListInvoicesResponseContent.md
+docs/Model/ListInvoicesResponseData.md
 docs/Model/ListIsosRequestContent.md
 docs/Model/ListIsosResponseContent.md
 docs/Model/ListIsosResponseData.md
@@ -217,6 +230,7 @@ docs/Model/RollbackSnapshotResponseContent.md
 docs/Model/SaveDomainRequiredDataData.md
 docs/Model/SaveDomainRequiredDataRequestContent.md
 docs/Model/SaveDomainRequiredDataResponseContent.md
+docs/Model/SelcomMetadata.md
 docs/Model/ServiceBackupsResponseData.md
 docs/Model/ServiceSnapshotsResponseData.md
 docs/Model/ServiceUnavailableErrorResponseContent.md
@@ -297,6 +311,7 @@ docs/Model/VpsSimpleActionResponseData.md
 docs/Model/VpsVmInfo.md
 git_push.sh
 lib/Api/BackupsApi.php
+lib/Api/BillingApi.php
 lib/Api/ConsoleAccessApi.php
 lib/Api/DNSApi.php
 lib/Api/DomainsApi.php
@@ -378,6 +393,7 @@ lib/Model/DeleteSnapshotJobRequestContent.php
 lib/Model/DeleteSnapshotJobResponseContent.php
 lib/Model/DeleteSnapshotRequestContent.php
 lib/Model/DeleteSnapshotResponseContent.php
+lib/Model/DnsBackend.php
 lib/Model/DnsCreateCandidateInfo.php
 lib/Model/DnsRecordInfo.php
 lib/Model/DnsRecordMutationData.php
@@ -429,6 +445,9 @@ lib/Model/GetDomainRequestContent.php
 lib/Model/GetDomainResponseContent.php
 lib/Model/GetEncryptedPasswordRequestContent.php
 lib/Model/GetEncryptedPasswordResponseContent.php
+lib/Model/GetInvoiceDetailsRequestContent.php
+lib/Model/GetInvoiceDetailsResponseContent.php
+lib/Model/GetInvoiceDetailsResponseData.php
 lib/Model/GetNoVncConsoleRequestContent.php
 lib/Model/GetNoVncConsoleResponseContent.php
 lib/Model/GetVpsConfigRequestContent.php
@@ -437,6 +456,12 @@ lib/Model/GetVpsDetailsRequestContent.php
 lib/Model/GetVpsDetailsResponseContent.php
 lib/Model/InternalServiceErrorResponseContent.php
 lib/Model/InvalidStateErrorResponseContent.php
+lib/Model/InvoiceDetails.php
+lib/Model/InvoiceIssuedTo.php
+lib/Model/InvoiceIssuedToTax.php
+lib/Model/InvoiceItem.php
+lib/Model/InvoiceSummary.php
+lib/Model/InvoiceTransaction.php
 lib/Model/ListBackupSchedulesRequestContent.php
 lib/Model/ListBackupSchedulesResponseContent.php
 lib/Model/ListBackupsRequestContent.php
@@ -454,6 +479,8 @@ lib/Model/ListDomainsRequiringDataResponseContent.php
 lib/Model/ListDomainsResponseContent.php
 lib/Model/ListFirewallRulesRequestContent.php
 lib/Model/ListFirewallRulesResponseContent.php
+lib/Model/ListInvoicesResponseContent.php
+lib/Model/ListInvoicesResponseData.php
 lib/Model/ListIsosRequestContent.php
 lib/Model/ListIsosResponseContent.php
 lib/Model/ListIsosResponseData.php
@@ -516,6 +543,7 @@ lib/Model/RollbackSnapshotResponseContent.php
 lib/Model/SaveDomainRequiredDataData.php
 lib/Model/SaveDomainRequiredDataRequestContent.php
 lib/Model/SaveDomainRequiredDataResponseContent.php
+lib/Model/SelcomMetadata.php
 lib/Model/ServiceBackupsResponseData.php
 lib/Model/ServiceSnapshotsResponseData.php
 lib/Model/ServiceUnavailableErrorResponseContent.php
@@ -597,6 +625,7 @@ lib/Model/VpsVmInfo.php
 lib/ObjectSerializer.php
 phpunit.xml.dist
 test/Api/BackupsApiTest.php
+test/Api/BillingApiTest.php
 test/Api/ConsoleAccessApiTest.php
 test/Api/DNSApiTest.php
 test/Api/DomainsApiTest.php
@@ -674,6 +703,7 @@ test/Model/DeleteSnapshotJobRequestContentTest.php
 test/Model/DeleteSnapshotJobResponseContentTest.php
 test/Model/DeleteSnapshotRequestContentTest.php
 test/Model/DeleteSnapshotResponseContentTest.php
+test/Model/DnsBackendTest.php
 test/Model/DnsCreateCandidateInfoTest.php
 test/Model/DnsRecordInfoTest.php
 test/Model/DnsRecordMutationDataTest.php
@@ -725,6 +755,9 @@ test/Model/GetDomainRequestContentTest.php
 test/Model/GetDomainResponseContentTest.php
 test/Model/GetEncryptedPasswordRequestContentTest.php
 test/Model/GetEncryptedPasswordResponseContentTest.php
+test/Model/GetInvoiceDetailsRequestContentTest.php
+test/Model/GetInvoiceDetailsResponseContentTest.php
+test/Model/GetInvoiceDetailsResponseDataTest.php
 test/Model/GetNoVncConsoleRequestContentTest.php
 test/Model/GetNoVncConsoleResponseContentTest.php
 test/Model/GetVpsConfigRequestContentTest.php
@@ -733,6 +766,12 @@ test/Model/GetVpsDetailsRequestContentTest.php
 test/Model/GetVpsDetailsResponseContentTest.php
 test/Model/InternalServiceErrorResponseContentTest.php
 test/Model/InvalidStateErrorResponseContentTest.php
+test/Model/InvoiceDetailsTest.php
+test/Model/InvoiceIssuedToTaxTest.php
+test/Model/InvoiceIssuedToTest.php
+test/Model/InvoiceItemTest.php
+test/Model/InvoiceSummaryTest.php
+test/Model/InvoiceTransactionTest.php
 test/Model/ListBackupSchedulesRequestContentTest.php
 test/Model/ListBackupSchedulesResponseContentTest.php
 test/Model/ListBackupsRequestContentTest.php
@@ -750,6 +789,8 @@ test/Model/ListDomainsRequiringDataResponseContentTest.php
 test/Model/ListDomainsResponseContentTest.php
 test/Model/ListFirewallRulesRequestContentTest.php
 test/Model/ListFirewallRulesResponseContentTest.php
+test/Model/ListInvoicesResponseContentTest.php
+test/Model/ListInvoicesResponseDataTest.php
 test/Model/ListIsosRequestContentTest.php
 test/Model/ListIsosResponseContentTest.php
 test/Model/ListIsosResponseDataTest.php
@@ -811,6 +852,7 @@ test/Model/RollbackSnapshotResponseContentTest.php
 test/Model/SaveDomainRequiredDataDataTest.php
 test/Model/SaveDomainRequiredDataRequestContentTest.php
 test/Model/SaveDomainRequiredDataResponseContentTest.php
+test/Model/SelcomMetadataTest.php
 test/Model/ServiceBackupsResponseDataTest.php
 test/Model/ServiceSnapshotsResponseDataTest.php
 test/Model/ServiceUnavailableErrorResponseContentTest.php

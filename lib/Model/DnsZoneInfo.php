@@ -66,7 +66,8 @@ class DnsZoneInfo implements ModelInterface, ArrayAccess, \JsonSerializable
         'type_key' => 'string',
         'package_name' => 'string',
         'has_hosting' => '\HostAfrica\SDK\Model\DomainHostingLink',
-        'has_dns_manager_zone' => 'bool'
+        'has_dns_manager_zone' => 'bool',
+        'backend' => '\HostAfrica\SDK\Model\DnsBackend'
     ];
 
     /**
@@ -85,7 +86,8 @@ class DnsZoneInfo implements ModelInterface, ArrayAccess, \JsonSerializable
         'type_key' => null,
         'package_name' => null,
         'has_hosting' => null,
-        'has_dns_manager_zone' => null
+        'has_dns_manager_zone' => null,
+        'backend' => null
     ];
 
     /**
@@ -102,7 +104,8 @@ class DnsZoneInfo implements ModelInterface, ArrayAccess, \JsonSerializable
         'type_key' => false,
         'package_name' => false,
         'has_hosting' => false,
-        'has_dns_manager_zone' => false
+        'has_dns_manager_zone' => false,
+        'backend' => false
     ];
 
     /**
@@ -199,7 +202,8 @@ class DnsZoneInfo implements ModelInterface, ArrayAccess, \JsonSerializable
         'type_key' => 'type_key',
         'package_name' => 'package_name',
         'has_hosting' => 'has_hosting',
-        'has_dns_manager_zone' => 'has_dns_manager_zone'
+        'has_dns_manager_zone' => 'has_dns_manager_zone',
+        'backend' => 'backend'
     ];
 
     /**
@@ -216,7 +220,8 @@ class DnsZoneInfo implements ModelInterface, ArrayAccess, \JsonSerializable
         'type_key' => 'setTypeKey',
         'package_name' => 'setPackageName',
         'has_hosting' => 'setHasHosting',
-        'has_dns_manager_zone' => 'setHasDnsManagerZone'
+        'has_dns_manager_zone' => 'setHasDnsManagerZone',
+        'backend' => 'setBackend'
     ];
 
     /**
@@ -233,7 +238,8 @@ class DnsZoneInfo implements ModelInterface, ArrayAccess, \JsonSerializable
         'type_key' => 'getTypeKey',
         'package_name' => 'getPackageName',
         'has_hosting' => 'getHasHosting',
-        'has_dns_manager_zone' => 'getHasDnsManagerZone'
+        'has_dns_manager_zone' => 'getHasDnsManagerZone',
+        'backend' => 'getBackend'
     ];
 
     /**
@@ -302,6 +308,7 @@ class DnsZoneInfo implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('package_name', $data ?? [], null);
         $this->setIfExists('has_hosting', $data ?? [], null);
         $this->setIfExists('has_dns_manager_zone', $data ?? [], null);
+        $this->setIfExists('backend', $data ?? [], null);
     }
 
     /**
@@ -588,6 +595,33 @@ class DnsZoneInfo implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable has_dns_manager_zone cannot be null');
         }
         $this->container['has_dns_manager_zone'] = $has_dns_manager_zone;
+
+        return $this;
+    }
+
+    /**
+     * Gets backend
+     *
+     * @return \HostAfrica\SDK\Model\DnsBackend|null
+     */
+    public function getBackend()
+    {
+        return $this->container['backend'];
+    }
+
+    /**
+     * Sets backend
+     *
+     * @param \HostAfrica\SDK\Model\DnsBackend|null $backend backend
+     *
+     * @return self
+     */
+    public function setBackend($backend)
+    {
+        if (is_null($backend)) {
+            throw new \InvalidArgumentException('non-nullable backend cannot be null');
+        }
+        $this->container['backend'] = $backend;
 
         return $this;
     }

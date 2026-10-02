@@ -25,7 +25,7 @@ addDnsRecord($add_dns_record_request_content): \HostAfrica\SDK\Model\AddDnsRecor
 
 
 
-Adds a DNS record to a zone via DNSManager.
+Adds a DNS record to a zone. Legacy callers pass zone_id only (DNS Manager v1). For DirectAdmin, pass backend=directadmin with domain_id; upstream v2 receives domain_id and record only.
 
 ### Example
 
@@ -145,7 +145,7 @@ deleteDnsRecord($delete_dns_record_request_content): \HostAfrica\SDK\Model\Delet
 
 
 
-Deletes a DNS record from a zone via DNSManager.
+Deletes a DNS record from a zone. Legacy callers pass zone_id only (DNS Manager v1). For DirectAdmin, pass backend=directadmin with domain_id; upstream v2 receives domain_id and record only.
 
 ### Example
 
@@ -265,7 +265,7 @@ editDnsRecord($edit_dns_record_request_content): \HostAfrica\SDK\Model\EditDnsRe
 
 
 
-Edits a DNS record in a zone via DNSManager.
+Edits a DNS record in a zone. Legacy callers pass zone_id only (DNS Manager v1). For DirectAdmin, pass backend=directadmin with domain_id; upstream v2 receives domain_id and record only.
 
 ### Example
 
@@ -325,7 +325,7 @@ getDnsZoneDetails($get_dns_zone_details_request_content): \HostAfrica\SDK\Model\
 
 
 
-Retrieves DNS zone details and records for an owned domain.
+Retrieves DNS zone details and records for an owned domain. Omit backend for the legacy DNS Manager (v1) path; set backend from list-dns-zones to route DirectAdmin zones to v2.
 
 ### Example
 

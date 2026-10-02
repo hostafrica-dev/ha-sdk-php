@@ -26,6 +26,8 @@ class RetryablePaths
         '/vps/get-catalogue' => true,
         '/vps/validate-pricing' => true,
         '/vps/list-orders' => true,
+        '/billing/list-invoices' => true,
+        '/billing/get-invoice-details' => true,
         '/dns/list-rdns-records' => true,
         '/domain/check-availability' => true,
         '/domain/suggest' => true,

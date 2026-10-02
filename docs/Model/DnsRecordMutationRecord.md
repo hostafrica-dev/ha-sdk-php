@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | **string** | Record line/id from get-dns-zone-details; required for edit and delete | [optional]
+**id** | **string** | Record line from get-dns-zone-details (positive integer string); required for edit and delete | [optional]
 **name** | **string** | Record host/name (e.g. @, www, mail); required for add | [optional]
 **type** | **string** | Record type (e.g. A, AAAA, CNAME, MX, TXT, NS, SRV); required for add | [optional]
 **content** | **string** | Primary record value; required for add and edit. Meaning depends on type — see DnsRecordInfo | [optional]
