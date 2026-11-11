@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**domain** | **string** | A single domain name to look up, e.g. \&quot;example.co.za\&quot;. Required unless domains is provided. | [optional]
-**domains** | **string** | Comma-separated list of domain names for a batch check. Required unless domain is provided. | [optional]
-**currency** | **string** | Currency for pricing. Accepts ISO code, symbol, country name, or numeric ID. Defaults to ZAR. | [optional]
+**domain** | **string** | Optional single FQDN. Use instead of domains. | [optional]
+**domains** | **string** | Optional comma-separated FQDNs (1–20). Use instead of domain. | [optional]
+**currency** | **string** | Optional; default ZAR. Preferred: ZAR, USD, NGN, KES, GHS, EUR, EGP. | [optional]
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

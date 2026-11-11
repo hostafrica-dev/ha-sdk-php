@@ -1,7 +1,7 @@
 {
     "name": "hostafrica/ha-sdk-php",
     "description": "HostAfrica API",
-    "version": "1.1.4",
+    "version": "1.1.5",
     "keywords": [
         "openapitools",
         "openapi-generator",

@@ -369,7 +369,7 @@ class DnsZoneInfo implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets zone_id
      *
-     * @param string|null $zone_id DNS zone identifier
+     * @param string|null $zone_id DNS Manager zone id (or DirectAdmin index id). Required for dns_manager record mutations and delete-zone. Often null on DirectAdmin — use domain_id (+ service_id from hosting_id) instead.
      *
      * @return self
      */
@@ -396,7 +396,7 @@ class DnsZoneInfo implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets domain_id
      *
-     * @param string|null $domain_id Domain service id when the zone is tied to a domain
+     * @param string|null $domain_id Domain id. Preferred identity when present; required for DirectAdmin get-zone/record/delete-zone when the row is a registered domain.
      *
      * @return self
      */
@@ -423,7 +423,7 @@ class DnsZoneInfo implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets domain_name
      *
-     * @param string|null $domain_name Zone domain name (FQDN)
+     * @param string|null $domain_name Zone domain name (FQDN). Send as domain_name on manage POSTs.
      *
      * @return self
      */
@@ -450,7 +450,7 @@ class DnsZoneInfo implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets hosting_id
      *
-     * @param int|null $hosting_id Linked hosting service id; omitted when no hosting is linked
+     * @param int|null $hosting_id Hosting service id. Pass as service_id on create-zone/delete-zone (and record mutations when needed) when domain_id is null, or to help DirectAdmin routing.
      *
      * @return self
      */
@@ -504,7 +504,7 @@ class DnsZoneInfo implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets type_key
      *
-     * @param string|null $type_key Zone type key (e.g. other, domain, hosting, addon)
+     * @param string|null $type_key Zone type key (e.g. other, domain, hosting, addon). Indicates which id fields are populated; does not change URLs.
      *
      * @return self
      */

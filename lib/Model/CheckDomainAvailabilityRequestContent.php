@@ -316,7 +316,7 @@ class CheckDomainAvailabilityRequestContent implements ModelInterface, ArrayAcce
     /**
      * Sets domain
      *
-     * @param string|null $domain A single domain name to look up, e.g. \"example.co.za\". Required unless domains is provided.
+     * @param string|null $domain Optional single FQDN. Use instead of domains.
      *
      * @return self
      */
@@ -343,7 +343,7 @@ class CheckDomainAvailabilityRequestContent implements ModelInterface, ArrayAcce
     /**
      * Sets domains
      *
-     * @param string|null $domains Comma-separated list of domain names for a batch check. Required unless domain is provided.
+     * @param string|null $domains Optional comma-separated FQDNs (1–20). Use instead of domain.
      *
      * @return self
      */
@@ -370,7 +370,7 @@ class CheckDomainAvailabilityRequestContent implements ModelInterface, ArrayAcce
     /**
      * Sets currency
      *
-     * @param string|null $currency Currency for pricing. Accepts ISO code, symbol, country name, or numeric ID. Defaults to ZAR.
+     * @param string|null $currency Optional; default ZAR. Preferred: ZAR, USD, NGN, KES, GHS, EUR, EGP.
      *
      * @return self
      */

@@ -72,12 +72,72 @@ class DomainsApiTest extends TestCase
     }
 
     /**
+     * Test case for addDnssecRecord
+     *
+     * .
+     *
+     */
+    public function testAddDnssecRecord()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for addDomainRedirect
+     *
+     * .
+     *
+     */
+    public function testAddDomainRedirect()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test case for checkDomainAvailability
      *
      * .
      *
      */
     public function testCheckDomainAvailability()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for deleteDnssecRecord
+     *
+     * .
+     *
+     */
+    public function testDeleteDnssecRecord()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for deleteDomainRedirect
+     *
+     * .
+     *
+     */
+    public function testDeleteDomainRedirect()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for deletePrivateNameserver
+     *
+     * .
+     *
+     */
+    public function testDeletePrivateNameserver()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
@@ -108,12 +168,36 @@ class DomainsApiTest extends TestCase
     }
 
     /**
+     * Test case for getDomainRedirectDetails
+     *
+     * .
+     *
+     */
+    public function testGetDomainRedirectDetails()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test case for listDnssecRecords
      *
      * .
      *
      */
     public function testListDnssecRecords()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for listDomainRedirects
+     *
+     * .
+     *
+     */
+    public function testListDomainRedirects()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
@@ -138,6 +222,30 @@ class DomainsApiTest extends TestCase
      *
      */
     public function testListDomainsRequiringData()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for modifyPrivateNameserver
+     *
+     * .
+     *
+     */
+    public function testModifyPrivateNameserver()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for registerPrivateNameserver
+     *
+     * .
+     *
+     */
+    public function testRegisterPrivateNameserver()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
@@ -174,6 +282,18 @@ class DomainsApiTest extends TestCase
      *
      */
     public function testUpdateDomainContacts()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for updateDomainLockStatus
+     *
+     * .
+     *
+     */
+    public function testUpdateDomainLockStatus()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

@@ -38,6 +38,8 @@ class RetryablePaths
         '/dns/list-zones' => true,
         '/dns/list-create-candidates' => true,
         '/dns/get-zone' => true,
+        '/domain/list-redirects' => true,
+        '/domain/get-redirect-details' => true,
         '/domain/list-dnssec-records' => true,
     ];
 

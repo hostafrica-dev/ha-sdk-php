@@ -339,7 +339,7 @@ class SuggestDomainsRequestContent implements ModelInterface, ArrayAccess, \Json
     /**
      * Sets currency
      *
-     * @param string|null $currency Currency for pricing. Accepts ISO code, symbol, country name, or numeric ID. Defaults to ZAR.
+     * @param string|null $currency Optional; default ZAR. Preferred: ZAR, USD, NGN, KES, GHS, EUR, EGP.
      *
      * @return self
      */

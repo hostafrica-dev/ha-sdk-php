@@ -421,7 +421,7 @@ class EditDnsRecordRequestContent implements ModelInterface, ArrayAccess, \JsonS
     /**
      * Sets service_id
      *
-     * @param int|null $service_id Optional WHMCS hosting service id from list-dns-zones hosting_id. Not forwarded on DirectAdmin mutations.
+     * @param int|null $service_id WHMCS hosting service id — pass list-dns-zones hosting_id. Use when domain_id is null (hosting-only). Not forwarded on DirectAdmin record mutations.
      *
      * @return self
      */
