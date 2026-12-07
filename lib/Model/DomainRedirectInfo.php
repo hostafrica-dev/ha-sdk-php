@@ -62,7 +62,9 @@ class DomainRedirectInfo implements ModelInterface, ArrayAccess, \JsonSerializab
         'domain' => 'string',
         'url' => 'string',
         'type' => 'string',
-        'address' => 'string'
+        'address' => 'string',
+        'mode' => 'string',
+        'preserve_path' => 'bool'
     ];
 
     /**
@@ -77,7 +79,9 @@ class DomainRedirectInfo implements ModelInterface, ArrayAccess, \JsonSerializab
         'domain' => null,
         'url' => null,
         'type' => null,
-        'address' => null
+        'address' => null,
+        'mode' => null,
+        'preserve_path' => null
     ];
 
     /**
@@ -90,7 +94,9 @@ class DomainRedirectInfo implements ModelInterface, ArrayAccess, \JsonSerializab
         'domain' => false,
         'url' => false,
         'type' => false,
-        'address' => false
+        'address' => false,
+        'mode' => false,
+        'preserve_path' => false
     ];
 
     /**
@@ -183,7 +189,9 @@ class DomainRedirectInfo implements ModelInterface, ArrayAccess, \JsonSerializab
         'domain' => 'domain',
         'url' => 'url',
         'type' => 'type',
-        'address' => 'address'
+        'address' => 'address',
+        'mode' => 'mode',
+        'preserve_path' => 'preserve_path'
     ];
 
     /**
@@ -196,7 +204,9 @@ class DomainRedirectInfo implements ModelInterface, ArrayAccess, \JsonSerializab
         'domain' => 'setDomain',
         'url' => 'setUrl',
         'type' => 'setType',
-        'address' => 'setAddress'
+        'address' => 'setAddress',
+        'mode' => 'setMode',
+        'preserve_path' => 'setPreservePath'
     ];
 
     /**
@@ -209,7 +219,9 @@ class DomainRedirectInfo implements ModelInterface, ArrayAccess, \JsonSerializab
         'domain' => 'getDomain',
         'url' => 'getUrl',
         'type' => 'getType',
-        'address' => 'getAddress'
+        'address' => 'getAddress',
+        'mode' => 'getMode',
+        'preserve_path' => 'getPreservePath'
     ];
 
     /**
@@ -274,6 +286,8 @@ class DomainRedirectInfo implements ModelInterface, ArrayAccess, \JsonSerializab
         $this->setIfExists('url', $data ?? [], null);
         $this->setIfExists('type', $data ?? [], null);
         $this->setIfExists('address', $data ?? [], null);
+        $this->setIfExists('mode', $data ?? [], null);
+        $this->setIfExists('preserve_path', $data ?? [], null);
     }
 
     /**
@@ -449,6 +463,60 @@ class DomainRedirectInfo implements ModelInterface, ArrayAccess, \JsonSerializab
             throw new \InvalidArgumentException('non-nullable address cannot be null');
         }
         $this->container['address'] = $address;
+
+        return $this;
+    }
+
+    /**
+     * Gets mode
+     *
+     * @return string|null
+     */
+    public function getMode()
+    {
+        return $this->container['mode'];
+    }
+
+    /**
+     * Sets mode
+     *
+     * @param string|null $mode Redirect mode from upstream: fixed or apex_to_www. Derived from the target URL on create/update.
+     *
+     * @return self
+     */
+    public function setMode($mode)
+    {
+        if (is_null($mode)) {
+            throw new \InvalidArgumentException('non-nullable mode cannot be null');
+        }
+        $this->container['mode'] = $mode;
+
+        return $this;
+    }
+
+    /**
+     * Gets preserve_path
+     *
+     * @return bool|null
+     */
+    public function getPreservePath()
+    {
+        return $this->container['preserve_path'];
+    }
+
+    /**
+     * Sets preserve_path
+     *
+     * @param bool|null $preserve_path When true, the redirector preserves the request path when forwarding
+     *
+     * @return self
+     */
+    public function setPreservePath($preserve_path)
+    {
+        if (is_null($preserve_path)) {
+            throw new \InvalidArgumentException('non-nullable preserve_path cannot be null');
+        }
+        $this->container['preserve_path'] = $preserve_path;
 
         return $this;
     }

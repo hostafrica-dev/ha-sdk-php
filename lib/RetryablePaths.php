@@ -9,6 +9,29 @@ class RetryablePaths
 {
     /** @var array<string, true> */
     private static array $paths = [
+        '/hosting/list-crons' => true,
+        '/hosting/get-database' => true,
+        '/hosting/list-databases' => true,
+        '/hosting/get-db-user' => true,
+        '/hosting/list-db-users' => true,
+        '/hosting/list-db-user-databases' => true,
+        '/hosting/list-db-users-for-database' => true,
+        '/hosting/download-file' => true,
+        '/hosting/list-files' => true,
+        '/hosting/get-file-stat' => true,
+        '/hosting/list-emails' => true,
+        '/hosting/get-email-quota' => true,
+        '/hosting/get-session' => true,
+        '/hosting/get-session-state' => true,
+        '/hosting/get-session-user-config' => true,
+        '/hosting/get-session-user-usage' => true,
+        '/hosting/list-site-backups' => true,
+        '/hosting/list-subdomains' => true,
+        '/hosting/list-wordpress-locations' => true,
+        '/hosting/get-wordpress-config' => true,
+        '/hosting/get-wordpress-options' => true,
+        '/hosting/list-wordpress-users' => true,
+        '/hosting/get-wordpress' => true,
         '/vps/list-vps-services' => true,
         '/vps/get-details' => true,
         '/vps/get-encrypted-password' => true,
@@ -41,6 +64,13 @@ class RetryablePaths
         '/domain/list-redirects' => true,
         '/domain/get-redirect-details' => true,
         '/domain/list-dnssec-records' => true,
+        '/hmail/list-hmail-services' => true,
+        '/hmail/list-hmail-accounts' => true,
+        '/hmail/get-hmail-quota' => true,
+        '/hmail/get-hmail-service-info' => true,
+        '/hmail/list-hmail-aliases' => true,
+        '/hmail/list-hmail-forwarders' => true,
+        '/hmail/get-hmail-connection-info' => true,
     ];
 
     public static function isRetryable(string $path): bool

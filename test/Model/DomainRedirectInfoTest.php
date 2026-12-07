@@ -123,4 +123,22 @@ class DomainRedirectInfoTest extends TestCase
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
+
+    /**
+     * Test attribute "mode"
+     */
+    public function testPropertyMode()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "preserve_path"
+     */
+    public function testPropertyPreservePath()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
 }

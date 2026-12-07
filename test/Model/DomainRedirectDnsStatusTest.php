@@ -89,6 +89,15 @@ class DomainRedirectDnsStatusTest extends TestCase
     }
 
     /**
+     * Test attribute "zone_exists"
+     */
+    public function testPropertyZoneExists()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "has_a_record"
      */
     public function testPropertyHasARecord()
@@ -101,6 +110,42 @@ class DomainRedirectDnsStatusTest extends TestCase
      * Test attribute "override_required"
      */
     public function testPropertyOverrideRequired()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "uses_our_nameservers"
+     */
+    public function testPropertyUsesOurNameservers()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "https_ready"
+     */
+    public function testPropertyHttpsReady()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "preflight_code"
+     */
+    public function testPropertyPreflightCode()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "preflight_name"
+     */
+    public function testPropertyPreflightName()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

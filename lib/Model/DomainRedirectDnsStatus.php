@@ -59,8 +59,13 @@ class DomainRedirectDnsStatus implements ModelInterface, ArrayAccess, \JsonSeria
       */
     protected static $openAPITypes = [
         'zone_missing' => 'bool',
+        'zone_exists' => 'bool',
         'has_a_record' => 'bool',
         'override_required' => 'bool',
+        'uses_our_nameservers' => 'bool',
+        'https_ready' => 'bool',
+        'preflight_code' => 'string',
+        'preflight_name' => 'string',
         'conflicting_records' => '\HostAfrica\SDK\Model\DomainRedirectConflictingRecord[]'
     ];
 
@@ -73,8 +78,13 @@ class DomainRedirectDnsStatus implements ModelInterface, ArrayAccess, \JsonSeria
       */
     protected static $openAPIFormats = [
         'zone_missing' => null,
+        'zone_exists' => null,
         'has_a_record' => null,
         'override_required' => null,
+        'uses_our_nameservers' => null,
+        'https_ready' => null,
+        'preflight_code' => null,
+        'preflight_name' => null,
         'conflicting_records' => null
     ];
 
@@ -85,8 +95,13 @@ class DomainRedirectDnsStatus implements ModelInterface, ArrayAccess, \JsonSeria
       */
     protected static array $openAPINullables = [
         'zone_missing' => false,
+        'zone_exists' => false,
         'has_a_record' => false,
         'override_required' => false,
+        'uses_our_nameservers' => false,
+        'https_ready' => false,
+        'preflight_code' => false,
+        'preflight_name' => false,
         'conflicting_records' => false
     ];
 
@@ -177,8 +192,13 @@ class DomainRedirectDnsStatus implements ModelInterface, ArrayAccess, \JsonSeria
      */
     protected static $attributeMap = [
         'zone_missing' => 'zone_missing',
+        'zone_exists' => 'zone_exists',
         'has_a_record' => 'has_a_record',
         'override_required' => 'override_required',
+        'uses_our_nameservers' => 'uses_our_nameservers',
+        'https_ready' => 'https_ready',
+        'preflight_code' => 'preflight_code',
+        'preflight_name' => 'preflight_name',
         'conflicting_records' => 'conflicting_records'
     ];
 
@@ -189,8 +209,13 @@ class DomainRedirectDnsStatus implements ModelInterface, ArrayAccess, \JsonSeria
      */
     protected static $setters = [
         'zone_missing' => 'setZoneMissing',
+        'zone_exists' => 'setZoneExists',
         'has_a_record' => 'setHasARecord',
         'override_required' => 'setOverrideRequired',
+        'uses_our_nameservers' => 'setUsesOurNameservers',
+        'https_ready' => 'setHttpsReady',
+        'preflight_code' => 'setPreflightCode',
+        'preflight_name' => 'setPreflightName',
         'conflicting_records' => 'setConflictingRecords'
     ];
 
@@ -201,8 +226,13 @@ class DomainRedirectDnsStatus implements ModelInterface, ArrayAccess, \JsonSeria
      */
     protected static $getters = [
         'zone_missing' => 'getZoneMissing',
+        'zone_exists' => 'getZoneExists',
         'has_a_record' => 'getHasARecord',
         'override_required' => 'getOverrideRequired',
+        'uses_our_nameservers' => 'getUsesOurNameservers',
+        'https_ready' => 'getHttpsReady',
+        'preflight_code' => 'getPreflightCode',
+        'preflight_name' => 'getPreflightName',
         'conflicting_records' => 'getConflictingRecords'
     ];
 
@@ -264,8 +294,13 @@ class DomainRedirectDnsStatus implements ModelInterface, ArrayAccess, \JsonSeria
     public function __construct(?array $data = null)
     {
         $this->setIfExists('zone_missing', $data ?? [], null);
+        $this->setIfExists('zone_exists', $data ?? [], null);
         $this->setIfExists('has_a_record', $data ?? [], null);
         $this->setIfExists('override_required', $data ?? [], null);
+        $this->setIfExists('uses_our_nameservers', $data ?? [], null);
+        $this->setIfExists('https_ready', $data ?? [], null);
+        $this->setIfExists('preflight_code', $data ?? [], null);
+        $this->setIfExists('preflight_name', $data ?? [], null);
         $this->setIfExists('conflicting_records', $data ?? [], null);
     }
 
@@ -339,6 +374,33 @@ class DomainRedirectDnsStatus implements ModelInterface, ArrayAccess, \JsonSeria
     }
 
     /**
+     * Gets zone_exists
+     *
+     * @return bool|null
+     */
+    public function getZoneExists()
+    {
+        return $this->container['zone_exists'];
+    }
+
+    /**
+     * Sets zone_exists
+     *
+     * @param bool|null $zone_exists Passed through when upstream sends it. On get-redirect-details it is the complement of zone_missing. Omitted from add-redirect, which returns preflight fields only.
+     *
+     * @return self
+     */
+    public function setZoneExists($zone_exists)
+    {
+        if (is_null($zone_exists)) {
+            throw new \InvalidArgumentException('non-nullable zone_exists cannot be null');
+        }
+        $this->container['zone_exists'] = $zone_exists;
+
+        return $this;
+    }
+
+    /**
      * Gets has_a_record
      *
      * @return bool|null
@@ -351,7 +413,7 @@ class DomainRedirectDnsStatus implements ModelInterface, ArrayAccess, \JsonSeria
     /**
      * Sets has_a_record
      *
-     * @param bool|null $has_a_record True when @ and www A records point at the redirector
+     * @param bool|null $has_a_record True when the names this redirect serves already point at the redirector. A fixed URL checks @ and www. A bare-to-www redirect (apex_to_www) checks @ only. A www-to-bare redirect checks www only.
      *
      * @return self
      */
@@ -393,6 +455,114 @@ class DomainRedirectDnsStatus implements ModelInterface, ArrayAccess, \JsonSeria
     }
 
     /**
+     * Gets uses_our_nameservers
+     *
+     * @return bool|null
+     */
+    public function getUsesOurNameservers()
+    {
+        return $this->container['uses_our_nameservers'];
+    }
+
+    /**
+     * Sets uses_our_nameservers
+     *
+     * @param bool|null $uses_our_nameservers Advisory: true when the domain is delegated to HostAfrica nameservers
+     *
+     * @return self
+     */
+    public function setUsesOurNameservers($uses_our_nameservers)
+    {
+        if (is_null($uses_our_nameservers)) {
+            throw new \InvalidArgumentException('non-nullable uses_our_nameservers cannot be null');
+        }
+        $this->container['uses_our_nameservers'] = $uses_our_nameservers;
+
+        return $this;
+    }
+
+    /**
+     * Gets https_ready
+     *
+     * @return bool|null
+     */
+    public function getHttpsReady()
+    {
+        return $this->container['https_ready'];
+    }
+
+    /**
+     * Sets https_ready
+     *
+     * @param bool|null $https_ready True when authoritative DNS for the redirect names is ready for HTTPS. Omitted when no redirect is configured or upstream did not run preflight.
+     *
+     * @return self
+     */
+    public function setHttpsReady($https_ready)
+    {
+        if (is_null($https_ready)) {
+            throw new \InvalidArgumentException('non-nullable https_ready cannot be null');
+        }
+        $this->container['https_ready'] = $https_ready;
+
+        return $this;
+    }
+
+    /**
+     * Gets preflight_code
+     *
+     * @return string|null
+     */
+    public function getPreflightCode()
+    {
+        return $this->container['preflight_code'];
+    }
+
+    /**
+     * Sets preflight_code
+     *
+     * @param string|null $preflight_code Preflight failure code when https_ready is false (e.g. dns_ns_unreachable). Omitted when ready or not applicable.
+     *
+     * @return self
+     */
+    public function setPreflightCode($preflight_code)
+    {
+        if (is_null($preflight_code)) {
+            throw new \InvalidArgumentException('non-nullable preflight_code cannot be null');
+        }
+        $this->container['preflight_code'] = $preflight_code;
+
+        return $this;
+    }
+
+    /**
+     * Gets preflight_name
+     *
+     * @return string|null
+     */
+    public function getPreflightName()
+    {
+        return $this->container['preflight_name'];
+    }
+
+    /**
+     * Sets preflight_name
+     *
+     * @param string|null $preflight_name Hostname that failed preflight. Omitted when none failed.
+     *
+     * @return self
+     */
+    public function setPreflightName($preflight_name)
+    {
+        if (is_null($preflight_name)) {
+            throw new \InvalidArgumentException('non-nullable preflight_name cannot be null');
+        }
+        $this->container['preflight_name'] = $preflight_name;
+
+        return $this;
+    }
+
+    /**
      * Gets conflicting_records
      *
      * @return \HostAfrica\SDK\Model\DomainRedirectConflictingRecord[]|null
@@ -405,7 +575,7 @@ class DomainRedirectDnsStatus implements ModelInterface, ArrayAccess, \JsonSeria
     /**
      * Sets conflicting_records
      *
-     * @param \HostAfrica\SDK\Model\DomainRedirectConflictingRecord[]|null $conflicting_records Conflicting A records that would be replaced when override=true
+     * @param \HostAfrica\SDK\Model\DomainRedirectConflictingRecord[]|null $conflicting_records Conflicting A records that would be replaced when override=true. Omitted when there are none.
      *
      * @return self
      */

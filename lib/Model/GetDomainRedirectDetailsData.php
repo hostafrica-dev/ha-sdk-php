@@ -60,9 +60,12 @@ class GetDomainRedirectDetailsData implements ModelInterface, ArrayAccess, \Json
         'message' => 'string',
         'domain_id' => 'string',
         'domain' => 'string',
+        'configured' => 'bool',
         'url' => 'string',
         'type' => 'string',
         'address' => 'string',
+        'mode' => 'string',
+        'preserve_path' => 'bool',
         'dns' => '\HostAfrica\SDK\Model\DomainRedirectDnsStatus'
     ];
 
@@ -77,9 +80,12 @@ class GetDomainRedirectDetailsData implements ModelInterface, ArrayAccess, \Json
         'message' => null,
         'domain_id' => null,
         'domain' => null,
+        'configured' => null,
         'url' => null,
         'type' => null,
         'address' => null,
+        'mode' => null,
+        'preserve_path' => null,
         'dns' => null
     ];
 
@@ -92,9 +98,12 @@ class GetDomainRedirectDetailsData implements ModelInterface, ArrayAccess, \Json
         'message' => false,
         'domain_id' => false,
         'domain' => false,
+        'configured' => false,
         'url' => false,
         'type' => false,
         'address' => false,
+        'mode' => false,
+        'preserve_path' => false,
         'dns' => false
     ];
 
@@ -187,9 +196,12 @@ class GetDomainRedirectDetailsData implements ModelInterface, ArrayAccess, \Json
         'message' => 'message',
         'domain_id' => 'domain_id',
         'domain' => 'domain',
+        'configured' => 'configured',
         'url' => 'url',
         'type' => 'type',
         'address' => 'address',
+        'mode' => 'mode',
+        'preserve_path' => 'preserve_path',
         'dns' => 'dns'
     ];
 
@@ -202,9 +214,12 @@ class GetDomainRedirectDetailsData implements ModelInterface, ArrayAccess, \Json
         'message' => 'setMessage',
         'domain_id' => 'setDomainId',
         'domain' => 'setDomain',
+        'configured' => 'setConfigured',
         'url' => 'setUrl',
         'type' => 'setType',
         'address' => 'setAddress',
+        'mode' => 'setMode',
+        'preserve_path' => 'setPreservePath',
         'dns' => 'setDns'
     ];
 
@@ -217,9 +232,12 @@ class GetDomainRedirectDetailsData implements ModelInterface, ArrayAccess, \Json
         'message' => 'getMessage',
         'domain_id' => 'getDomainId',
         'domain' => 'getDomain',
+        'configured' => 'getConfigured',
         'url' => 'getUrl',
         'type' => 'getType',
         'address' => 'getAddress',
+        'mode' => 'getMode',
+        'preserve_path' => 'getPreservePath',
         'dns' => 'getDns'
     ];
 
@@ -283,9 +301,12 @@ class GetDomainRedirectDetailsData implements ModelInterface, ArrayAccess, \Json
         $this->setIfExists('message', $data ?? [], null);
         $this->setIfExists('domain_id', $data ?? [], null);
         $this->setIfExists('domain', $data ?? [], null);
+        $this->setIfExists('configured', $data ?? [], null);
         $this->setIfExists('url', $data ?? [], null);
         $this->setIfExists('type', $data ?? [], null);
         $this->setIfExists('address', $data ?? [], null);
+        $this->setIfExists('mode', $data ?? [], null);
+        $this->setIfExists('preserve_path', $data ?? [], null);
         $this->setIfExists('dns', $data ?? [], null);
     }
 
@@ -416,6 +437,33 @@ class GetDomainRedirectDetailsData implements ModelInterface, ArrayAccess, \Json
     }
 
     /**
+     * Gets configured
+     *
+     * @return bool|null
+     */
+    public function getConfigured()
+    {
+        return $this->container['configured'];
+    }
+
+    /**
+     * Sets configured
+     *
+     * @param bool|null $configured True when a redirect is configured for this domain
+     *
+     * @return self
+     */
+    public function setConfigured($configured)
+    {
+        if (is_null($configured)) {
+            throw new \InvalidArgumentException('non-nullable configured cannot be null');
+        }
+        $this->container['configured'] = $configured;
+
+        return $this;
+    }
+
+    /**
      * Gets url
      *
      * @return string|null
@@ -492,6 +540,60 @@ class GetDomainRedirectDetailsData implements ModelInterface, ArrayAccess, \Json
             throw new \InvalidArgumentException('non-nullable address cannot be null');
         }
         $this->container['address'] = $address;
+
+        return $this;
+    }
+
+    /**
+     * Gets mode
+     *
+     * @return string|null
+     */
+    public function getMode()
+    {
+        return $this->container['mode'];
+    }
+
+    /**
+     * Sets mode
+     *
+     * @param string|null $mode Redirect mode from upstream: fixed or apex_to_www
+     *
+     * @return self
+     */
+    public function setMode($mode)
+    {
+        if (is_null($mode)) {
+            throw new \InvalidArgumentException('non-nullable mode cannot be null');
+        }
+        $this->container['mode'] = $mode;
+
+        return $this;
+    }
+
+    /**
+     * Gets preserve_path
+     *
+     * @return bool|null
+     */
+    public function getPreservePath()
+    {
+        return $this->container['preserve_path'];
+    }
+
+    /**
+     * Sets preserve_path
+     *
+     * @param bool|null $preserve_path When true, the redirector preserves the request path when forwarding
+     *
+     * @return self
+     */
+    public function setPreservePath($preserve_path)
+    {
+        if (is_null($preserve_path)) {
+            throw new \InvalidArgumentException('non-nullable preserve_path cannot be null');
+        }
+        $this->container['preserve_path'] = $preserve_path;
 
         return $this;
     }

@@ -60,7 +60,10 @@ class AddDomainRedirectData implements ModelInterface, ArrayAccess, \JsonSeriali
         'message' => 'string',
         'domain' => 'string',
         'url' => 'string',
-        'type' => 'string'
+        'type' => 'string',
+        'mode' => 'string',
+        'preserve_path' => 'bool',
+        'dns' => '\HostAfrica\SDK\Model\DomainRedirectDnsStatus'
     ];
 
     /**
@@ -74,7 +77,10 @@ class AddDomainRedirectData implements ModelInterface, ArrayAccess, \JsonSeriali
         'message' => null,
         'domain' => null,
         'url' => null,
-        'type' => null
+        'type' => null,
+        'mode' => null,
+        'preserve_path' => null,
+        'dns' => null
     ];
 
     /**
@@ -86,7 +92,10 @@ class AddDomainRedirectData implements ModelInterface, ArrayAccess, \JsonSeriali
         'message' => false,
         'domain' => false,
         'url' => false,
-        'type' => false
+        'type' => false,
+        'mode' => false,
+        'preserve_path' => false,
+        'dns' => false
     ];
 
     /**
@@ -178,7 +187,10 @@ class AddDomainRedirectData implements ModelInterface, ArrayAccess, \JsonSeriali
         'message' => 'message',
         'domain' => 'domain',
         'url' => 'url',
-        'type' => 'type'
+        'type' => 'type',
+        'mode' => 'mode',
+        'preserve_path' => 'preserve_path',
+        'dns' => 'dns'
     ];
 
     /**
@@ -190,7 +202,10 @@ class AddDomainRedirectData implements ModelInterface, ArrayAccess, \JsonSeriali
         'message' => 'setMessage',
         'domain' => 'setDomain',
         'url' => 'setUrl',
-        'type' => 'setType'
+        'type' => 'setType',
+        'mode' => 'setMode',
+        'preserve_path' => 'setPreservePath',
+        'dns' => 'setDns'
     ];
 
     /**
@@ -202,7 +217,10 @@ class AddDomainRedirectData implements ModelInterface, ArrayAccess, \JsonSeriali
         'message' => 'getMessage',
         'domain' => 'getDomain',
         'url' => 'getUrl',
-        'type' => 'getType'
+        'type' => 'getType',
+        'mode' => 'getMode',
+        'preserve_path' => 'getPreservePath',
+        'dns' => 'getDns'
     ];
 
     /**
@@ -266,6 +284,9 @@ class AddDomainRedirectData implements ModelInterface, ArrayAccess, \JsonSeriali
         $this->setIfExists('domain', $data ?? [], null);
         $this->setIfExists('url', $data ?? [], null);
         $this->setIfExists('type', $data ?? [], null);
+        $this->setIfExists('mode', $data ?? [], null);
+        $this->setIfExists('preserve_path', $data ?? [], null);
+        $this->setIfExists('dns', $data ?? [], null);
     }
 
     /**
@@ -417,6 +438,87 @@ class AddDomainRedirectData implements ModelInterface, ArrayAccess, \JsonSeriali
             throw new \InvalidArgumentException('non-nullable type cannot be null');
         }
         $this->container['type'] = $type;
+
+        return $this;
+    }
+
+    /**
+     * Gets mode
+     *
+     * @return string|null
+     */
+    public function getMode()
+    {
+        return $this->container['mode'];
+    }
+
+    /**
+     * Sets mode
+     *
+     * @param string|null $mode Redirect mode from upstream: fixed or apex_to_www
+     *
+     * @return self
+     */
+    public function setMode($mode)
+    {
+        if (is_null($mode)) {
+            throw new \InvalidArgumentException('non-nullable mode cannot be null');
+        }
+        $this->container['mode'] = $mode;
+
+        return $this;
+    }
+
+    /**
+     * Gets preserve_path
+     *
+     * @return bool|null
+     */
+    public function getPreservePath()
+    {
+        return $this->container['preserve_path'];
+    }
+
+    /**
+     * Sets preserve_path
+     *
+     * @param bool|null $preserve_path When true, the redirector preserves the request path when forwarding
+     *
+     * @return self
+     */
+    public function setPreservePath($preserve_path)
+    {
+        if (is_null($preserve_path)) {
+            throw new \InvalidArgumentException('non-nullable preserve_path cannot be null');
+        }
+        $this->container['preserve_path'] = $preserve_path;
+
+        return $this;
+    }
+
+    /**
+     * Gets dns
+     *
+     * @return \HostAfrica\SDK\Model\DomainRedirectDnsStatus|null
+     */
+    public function getDns()
+    {
+        return $this->container['dns'];
+    }
+
+    /**
+     * Sets dns
+     *
+     * @param \HostAfrica\SDK\Model\DomainRedirectDnsStatus|null $dns dns
+     *
+     * @return self
+     */
+    public function setDns($dns)
+    {
+        if (is_null($dns)) {
+            throw new \InvalidArgumentException('non-nullable dns cannot be null');
+        }
+        $this->container['dns'] = $dns;
 
         return $this;
     }

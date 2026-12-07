@@ -107,6 +107,15 @@ class GetDomainRedirectDetailsDataTest extends TestCase
     }
 
     /**
+     * Test attribute "configured"
+     */
+    public function testPropertyConfigured()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "url"
      */
     public function testPropertyUrl()
@@ -128,6 +137,24 @@ class GetDomainRedirectDetailsDataTest extends TestCase
      * Test attribute "address"
      */
     public function testPropertyAddress()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "mode"
+     */
+    public function testPropertyMode()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "preserve_path"
+     */
+    public function testPropertyPreservePath()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

@@ -366,7 +366,7 @@ class AddDomainRedirectRequestContent implements ModelInterface, ArrayAccess, \J
     /**
      * Sets url
      *
-     * @param string $url Redirect target URL (absolute http(s) URL)
+     * @param string $url Redirect target URL (absolute http(s) URL). Special same-site forms: https://www.<domain>/ (bare→www) and https://<domain>/ (www→bare).
      *
      * @return self
      */

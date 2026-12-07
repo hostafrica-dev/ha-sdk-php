@@ -1,0 +1,47 @@
+# # HostingSessionUserConfigData
+
+## Properties
+
+Name | Type | Description | Notes
+------------ | ------------- | ------------- | -------------
+**username** | **string** |  | [optional]
+**name** | **string** |  | [optional]
+**user_type** | **string** |  | [optional]
+**domain** | **string** |  | [optional]
+**domains** | **string[]** | List of strings | [optional]
+**date_created** | **string** |  | [optional]
+**suspended** | **bool** |  | [optional]
+**account** | **bool** |  | [optional]
+**aftp** | **bool** |  | [optional]
+**catch_all** | **bool** |  | [optional]
+**cgi** | **bool** |  | [optional]
+**clamav** | **bool** |  | [optional]
+**cron** | **bool** |  | [optional]
+**dns_control** | **bool** |  | [optional]
+**git** | **bool** |  | [optional]
+**login_keys** | **bool** |  | [optional]
+**nginx_unit** | **bool** |  | [optional]
+**php** | **bool** |  | [optional]
+**redis** | **bool** |  | [optional]
+**spam** | **bool** |  | [optional]
+**ssh** | **bool** |  | [optional]
+**ssl** | **bool** |  | [optional]
+**two_step_auth** | **bool** |  | [optional]
+**two_step_auth_report_failures** | **bool** |  | [optional]
+**wordpress** | **bool** |  | [optional]
+**autoresponders_lim** | **int** |  | [optional]
+**bandwidth_lim** | **int** |  | [optional]
+**domain_pointers_lim** | **int** |  | [optional]
+**domains_lim** | **int** |  | [optional]
+**email_accounts_lim** | **int** |  | [optional]
+**email_forwarders_lim** | **int** |  | [optional]
+**ftp_accounts_lim** | **int** |  | [optional]
+**inode_lim** | **int** |  | [optional]
+**mailing_lists_lim** | **int** |  | [optional]
+**my_sql_databases_lim** | **int** |  | [optional]
+**quota_lim** | **int** |  | [optional]
+**subdomains_lim** | **int** |  | [optional]
+**users_lim** | **int** |  | [optional]
+**users_manage_domains** | **int** |  | [optional]
+
+[[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)
